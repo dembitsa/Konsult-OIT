@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl" data-motyw="ciemny">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KonsultOIT">
+<meta name="theme-color" content="#101217">
+<meta name="format-detection" content="telephone=no">
+<title>KonsultOIT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="icon" href="ikona-192.png">
+<style>
+:root{--tlo:#101217;--pow:#1a1d24;--pow2:#232731;--lin:#2e3340;--txt:#eceef2;--txt2:#a3a9b6;--akc:#5b9bff;--ok:#2fae6f;--okt:#0c2a1b;--uw:#e3a33a;--uwt:#2d2108;--kr:#ef5350;--krt:#3a1212;--r:12px}
+[data-motyw="jasny"]{--tlo:#f3f4f7;--pow:#ffffff;--pow2:#eceef3;--lin:#d6d9e0;--txt:#15171c;--txt2:#5a6070;--akc:#2463d6;--ok:#1d8a52;--okt:#e3f5ea;--uw:#a8670b;--uwt:#fcf0d9;--kr:#c62828;--krt:#fde4e4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--tlo);color:var(--txt);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#app{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.gora{position:sticky;top:0;z-index:20;background:var(--tlo);border-bottom:1px solid var(--lin);padding:8px 12px}
+.gora h1{font-size:19px;margin:2px 0;font-weight:600}
+.pod{color:var(--txt2);font-size:14px}
+.tresc{padding:12px}
+.dol{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--pow);border-top:1px solid var(--lin);padding-bottom:env(safe-area-inset-bottom)}
+.dol button{background:none;border:0;color:var(--txt2);font-size:12px;padding:8px 2px 10px;min-height:58px}
+.dol button b{display:block;font-size:20px;line-height:1.1;font-weight:500}
+.dol button.akt{color:var(--txt)}
+.karta{background:var(--pow);border:1px solid var(--lin);border-radius:var(--r);padding:12px;margin:0 0 10px}
+.karta h2{font-size:17px;margin:0 0 8px;font-weight:600}
+.karta h3{font-size:15px;margin:10px 0 6px;font-weight:600;color:var(--txt2)}
+.pole{margin:0 0 14px}
+.pole>label,.etyk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;color:var(--txt2);margin-bottom:6px}
+.wiersz{display:flex;gap:8px;align-items:center}
+input,select,textarea{font:inherit;color:var(--txt);background:var(--pow2);border:1px solid var(--lin);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--akc);outline-offset:1px}
+.num{font-size:22px;text-align:center}
+.pm{min-width:52px;min-height:48px;font-size:22px}
+button{font:inherit;color:var(--txt);background:var(--pow2);border:1px solid var(--lin);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer}
+button.glowny{background:var(--akc);border-color:var(--akc);color:#fff;font-weight:600}
+button.alarm{background:var(--kr);border-color:var(--kr);color:#fff;font-weight:700}
+button.maly{min-height:36px;padding:6px 10px;font-size:14px}
+button.pelny{width:100%}
+.chipy{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:9px 14px;min-height:44px;background:var(--pow2);border:1px solid var(--lin);font-size:15px}
+.chip.wyb{background:var(--akc);border-color:var(--akc);color:#fff}
+.chip.wyb.n{background:var(--ok);border-color:var(--ok)}
+.chip.wyb.o{background:var(--uw);border-color:var(--uw);color:#1b1200}
+.chip.wyb.x{background:var(--txt2);border-color:var(--txt2);color:var(--tlo)}
+.jedn{color:var(--txt2);font-size:15px;min-width:54px}
+.czas{font-size:13px;color:var(--txt2);background:none;border:1px dashed var(--lin);min-height:30px;padding:2px 8px;border-radius:8px}
+.piatka{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:6px 0 4px}
+.pt{border-radius:9px;padding:5px 0;text-align:center;font-size:11px;line-height:1.25;min-height:44px;border:1.5px dashed var(--txt2);background:none;color:var(--txt2)}
+.pt b{display:block;font-size:12px}
+.pt.z{border-style:solid;border-color:var(--ok);background:var(--okt);color:var(--txt)}
+.pt.o{border-style:solid;border-color:var(--uw);background:var(--uwt);color:var(--txt)}
+.pt.k{border-style:solid;border-color:var(--kr);background:var(--krt);color:var(--txt)}
+.pt.n{border-style:solid;border-color:var(--lin);background:var(--pow2);color:var(--txt2)}
+.postep{display:flex;gap:2px;margin-top:6px}
+.postep i{flex:1;height:4px;border-radius:2px;background:var(--lin)}
+.postep i.d{background:var(--txt2)}.postep i.a{background:var(--akc)}
+.stopka{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;padding:8px 12px;background:var(--tlo);border-top:1px solid var(--lin)}
+.stopka button{flex:1}.stopka button.glowny{flex:2}
+.zkrok{padding-bottom:72px}
+.skala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.skala .wynik{font-size:28px;font-weight:700}
+.znak{display:inline-block;min-width:22px;text-align:center;font-weight:700}
+.ok{color:var(--ok)}.uw{color:var(--uw)}.kr{color:var(--kr)}.szary{color:var(--txt2)}
+.pasek{border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.pasek.uw{background:var(--uwt);border:1px solid var(--uw);color:var(--txt)}
+.pasek.kr{background:var(--krt);border:1px solid var(--kr);color:var(--txt)}
+.pasek.inf{background:var(--pow2);border:1px solid var(--lin);color:var(--txt)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{border-bottom:1px solid var(--lin);padding:10px 0}
+.lista li:last-child{border-bottom:0}
+.wiersz2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.region{display:inline-block;font-size:11px;border:1px solid var(--lin);border-radius:6px;padding:1px 6px;color:var(--txt2);margin-left:4px;vertical-align:middle}
+.demo{display:inline-block;font-size:11px;background:var(--uw);color:#1b1200;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700}
+pre.notatka{white-space:pre-wrap;font:15px/1.45 -apple-system,sans-serif;background:var(--pow2);border:1px solid var(--lin);border-radius:10px;padding:12px;margin:0}
+.nakladka{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.okno{background:var(--pow);border-radius:16px 16px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:640px;max-height:88vh;overflow:auto}
+.okno.alarmowe{border-top:4px solid var(--kr)}
+.pin{max-width:360px;margin:12vh auto 0;padding:0 18px;text-align:center}
+.pin .kropki{font-size:30px;letter-spacing:10px;margin:18px 0;min-height:40px}
+.klaw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.klaw button{font-size:26px;min-height:64px;border-radius:14px}
+.stoper{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+.male{font-size:13px;color:var(--txt2)}
+details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--akc)}
+.ukryj{display:none}
+</style>
+</head>
+<body>
+<div id="app"><div class="pin"><h1>KonsultOIT</h1><p class="pod">Ładowanie…</p></div></div>
+<script src="silnik.js"></script>
+<script src="testy.js"></script>
+<script src="app.js"></script>
+<script src="kroki.js"></script>
+<script src="ekrany.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "KonsultOIT",
+  "short_name": "KonsultOIT",
+  "description": "Pomoc pamięciowa i kalkulator dla konsultacji anestezjologicznych",
+  "lang": "pl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101217",
+  "theme_color": "#101217",
+  "icons": [
+    { "src": "ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikona-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

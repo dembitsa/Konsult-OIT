@@ -1,0 +1,1387 @@
+{
+  "meta": {
+    "nazwa": "KonsultOIT – merytoryka",
+    "wersja": "1.0.0",
+    "data": "2026-12-06",
+    "odcisk": "dffeda9b0f3c413a8e638c17ab687e828d52cec1d7fb2d04851d03c53fe6c336",
+    "dziennik": [
+      {
+        "wersja": "1.0.0",
+        "data": "2026-12-06",
+        "pozycja": "cały plik",
+        "bylo": "—",
+        "jest": "Pierwsza wersja: NEWS2, SOFA (1996), SOFA-2, KDIGO, karty z zał. A, B, D; decyzje lekarza z zał. I (masa należna, eGFR, 4AT, RASS, przeliczniki, R1, progi alarmowe)",
+        "zrodlo": "Prompt KonsultOIT, zał. A–I",
+        "decyzja": "lekarz, 6.12.2026"
+      }
+    ]
+  },
+  "tresc": {
+    "regulaLuk": {
+      "kod": "R1",
+      "opis": "Każdy przedział zaczyna się od swojej dolnej granicy i kończy tuż przed dolną granicą następnego; zmierzona wartość nie jest zaokrąglana.",
+      "zrodlo": "Decyzja lekarza, 6.12.2026 (zał. I pkt 22)",
+      "status": "zatwierdzone"
+    },
+    "tabele": {
+      "news2.oddechy": {
+        "skala": "NEWS2",
+        "parametr": "Częstość oddechów",
+        "jednostka": "/min",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 8,
+            "pkt": 3,
+            "opis": "≤ 8"
+          },
+          {
+            "od": 9,
+            "do": 11,
+            "pkt": 1,
+            "opis": "9–11"
+          },
+          {
+            "od": 12,
+            "do": 20,
+            "pkt": 0,
+            "opis": "12–20"
+          },
+          {
+            "od": 21,
+            "do": 24,
+            "pkt": 2,
+            "opis": "21–24"
+          },
+          {
+            "od": 25,
+            "pkt": 3,
+            "opis": "≥ 25"
+          }
+        ]
+      },
+      "news2.spo2_skala1": {
+        "skala": "NEWS2",
+        "parametr": "SpO2, skala 1",
+        "jednostka": "%",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 91,
+            "pkt": 3,
+            "opis": "≤ 91"
+          },
+          {
+            "od": 92,
+            "do": 93,
+            "pkt": 2,
+            "opis": "92–93"
+          },
+          {
+            "od": 94,
+            "do": 95,
+            "pkt": 1,
+            "opis": "94–95"
+          },
+          {
+            "od": 96,
+            "pkt": 0,
+            "opis": "≥ 96"
+          }
+        ]
+      },
+      "news2.spo2_skala2_powietrze": {
+        "skala": "NEWS2",
+        "parametr": "SpO2, skala 2, bez tlenu",
+        "jednostka": "%",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "uwaga": "Skala 2 tylko przy hiperkapnicznej niewydolności oddechowej, cel 88–92%; wybór skali aktywnie przez lekarza.",
+        "przedzialy": [
+          {
+            "do": 83,
+            "pkt": 3,
+            "opis": "≤ 83"
+          },
+          {
+            "od": 84,
+            "do": 85,
+            "pkt": 2,
+            "opis": "84–85"
+          },
+          {
+            "od": 86,
+            "do": 87,
+            "pkt": 1,
+            "opis": "86–87"
+          },
+          {
+            "od": 88,
+            "pkt": 0,
+            "opis": "88–92 lub ≥ 93 bez tlenu"
+          }
+        ]
+      },
+      "news2.spo2_skala2_tlen": {
+        "skala": "NEWS2",
+        "parametr": "SpO2, skala 2, na tlenie",
+        "jednostka": "%",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 83,
+            "pkt": 3,
+            "opis": "≤ 83"
+          },
+          {
+            "od": 84,
+            "do": 85,
+            "pkt": 2,
+            "opis": "84–85"
+          },
+          {
+            "od": 86,
+            "do": 87,
+            "pkt": 1,
+            "opis": "86–87"
+          },
+          {
+            "od": 88,
+            "do": 92,
+            "pkt": 0,
+            "opis": "88–92"
+          },
+          {
+            "od": 93,
+            "do": 94,
+            "pkt": 1,
+            "opis": "93–94 na tlenie"
+          },
+          {
+            "od": 95,
+            "do": 96,
+            "pkt": 2,
+            "opis": "95–96 na tlenie"
+          },
+          {
+            "od": 97,
+            "pkt": 3,
+            "opis": "≥ 97 na tlenie"
+          }
+        ]
+      },
+      "news2.sbp": {
+        "skala": "NEWS2",
+        "parametr": "Ciśnienie skurczowe",
+        "jednostka": "mmHg",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 90,
+            "pkt": 3,
+            "opis": "≤ 90"
+          },
+          {
+            "od": 91,
+            "do": 100,
+            "pkt": 2,
+            "opis": "91–100"
+          },
+          {
+            "od": 101,
+            "do": 110,
+            "pkt": 1,
+            "opis": "101–110"
+          },
+          {
+            "od": 111,
+            "do": 219,
+            "pkt": 0,
+            "opis": "111–219"
+          },
+          {
+            "od": 220,
+            "pkt": 3,
+            "opis": "≥ 220"
+          }
+        ]
+      },
+      "news2.hr": {
+        "skala": "NEWS2",
+        "parametr": "Tętno",
+        "jednostka": "/min",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 40,
+            "pkt": 3,
+            "opis": "≤ 40"
+          },
+          {
+            "od": 41,
+            "do": 50,
+            "pkt": 1,
+            "opis": "41–50"
+          },
+          {
+            "od": 51,
+            "do": 90,
+            "pkt": 0,
+            "opis": "51–90"
+          },
+          {
+            "od": 91,
+            "do": 110,
+            "pkt": 1,
+            "opis": "91–110"
+          },
+          {
+            "od": 111,
+            "do": 130,
+            "pkt": 2,
+            "opis": "111–130"
+          },
+          {
+            "od": 131,
+            "pkt": 3,
+            "opis": "≥ 131"
+          }
+        ]
+      },
+      "news2.temp": {
+        "skala": "NEWS2",
+        "parametr": "Temperatura",
+        "jednostka": "°C",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 35,
+            "pkt": 3,
+            "opis": "≤ 35,0"
+          },
+          {
+            "od": 35.1,
+            "do": 36,
+            "pkt": 1,
+            "opis": "35,1–36,0"
+          },
+          {
+            "od": 36.1,
+            "do": 38,
+            "pkt": 0,
+            "opis": "36,1–38,0"
+          },
+          {
+            "od": 38.1,
+            "do": 39,
+            "pkt": 1,
+            "opis": "38,1–39,0"
+          },
+          {
+            "od": 39.1,
+            "pkt": 2,
+            "opis": "≥ 39,1"
+          }
+        ]
+      },
+      "sofa1996.oddechowy": {
+        "skala": "SOFA (1996)",
+        "parametr": "PaO2/FiO2",
+        "jednostka": "mmHg",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "uwaga": "3 i 4 pkt tylko ze wsparciem oddechowym; bez wsparcia maksimum 2 pkt.",
+        "bezWsparciaMaks": 2,
+        "przedzialy": [
+          {
+            "od": 400,
+            "pkt": 0,
+            "opis": "≥ 400"
+          },
+          {
+            "od": 300,
+            "do": 400,
+            "doOstr": true,
+            "pkt": 1,
+            "opis": "< 400"
+          },
+          {
+            "od": 200,
+            "do": 300,
+            "doOstr": true,
+            "pkt": 2,
+            "opis": "< 300"
+          },
+          {
+            "od": 100,
+            "do": 200,
+            "doOstr": true,
+            "pkt": 3,
+            "wsparcie": true,
+            "opis": "< 200 ze wsparciem"
+          },
+          {
+            "do": 100,
+            "doOstr": true,
+            "pkt": 4,
+            "wsparcie": true,
+            "opis": "< 100 ze wsparciem"
+          }
+        ]
+      },
+      "sofa1996.plytki": {
+        "skala": "SOFA (1996)",
+        "parametr": "Płytki",
+        "jednostka": "×10³/µl",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "od": 150,
+            "pkt": 0,
+            "opis": "≥ 150"
+          },
+          {
+            "od": 100,
+            "do": 150,
+            "doOstr": true,
+            "pkt": 1,
+            "opis": "< 150"
+          },
+          {
+            "od": 50,
+            "do": 100,
+            "doOstr": true,
+            "pkt": 2,
+            "opis": "< 100"
+          },
+          {
+            "od": 20,
+            "do": 50,
+            "doOstr": true,
+            "pkt": 3,
+            "opis": "< 50"
+          },
+          {
+            "do": 20,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 20"
+          }
+        ]
+      },
+      "sofa1996.bilirubina": {
+        "skala": "SOFA (1996)",
+        "parametr": "Bilirubina",
+        "jednostka": "mg/dl",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 1.2,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 1,2"
+          },
+          {
+            "od": 1.2,
+            "do": 1.9,
+            "pkt": 1,
+            "opis": "1,2–1,9"
+          },
+          {
+            "od": 2,
+            "do": 5.9,
+            "pkt": 2,
+            "opis": "2,0–5,9"
+          },
+          {
+            "od": 6,
+            "do": 11.9,
+            "pkt": 3,
+            "opis": "6,0–11,9"
+          },
+          {
+            "od": 12,
+            "pkt": 4,
+            "opis": "≥ 12,0"
+          }
+        ]
+      },
+      "sofa1996.gcs": {
+        "skala": "SOFA (1996)",
+        "parametr": "GCS",
+        "jednostka": "pkt",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "od": 15,
+            "pkt": 0,
+            "opis": "15"
+          },
+          {
+            "od": 13,
+            "do": 14,
+            "pkt": 1,
+            "opis": "13–14"
+          },
+          {
+            "od": 10,
+            "do": 12,
+            "pkt": 2,
+            "opis": "10–12"
+          },
+          {
+            "od": 6,
+            "do": 9,
+            "pkt": 3,
+            "opis": "6–9"
+          },
+          {
+            "do": 6,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 6"
+          }
+        ]
+      },
+      "sofa1996.kreatynina": {
+        "skala": "SOFA (1996)",
+        "parametr": "Kreatynina",
+        "jednostka": "mg/dl",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 1.2,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 1,2"
+          },
+          {
+            "od": 1.2,
+            "do": 1.9,
+            "pkt": 1,
+            "opis": "1,2–1,9"
+          },
+          {
+            "od": 2,
+            "do": 3.4,
+            "pkt": 2,
+            "opis": "2,0–3,4"
+          },
+          {
+            "od": 3.5,
+            "do": 4.9,
+            "pkt": 3,
+            "opis": "3,5–4,9"
+          },
+          {
+            "od": 5,
+            "pkt": 4,
+            "opis": "≥ 5,0"
+          }
+        ]
+      },
+      "sofa1996.diureza_dobowa": {
+        "skala": "SOFA (1996)",
+        "parametr": "Diureza dobowa",
+        "jednostka": "ml/d",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B)",
+        "status": "zatwierdzone",
+        "uwaga": "Tylko przy zbiórce co najmniej 24 h; przy krótszej zbiórce brak danych (decyzja lekarza, zał. I pkt 20).",
+        "przedzialy": [
+          {
+            "do": 200,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 200 ml/d"
+          },
+          {
+            "od": 200,
+            "do": 500,
+            "doOstr": true,
+            "pkt": 3,
+            "opis": "< 500 ml/d"
+          },
+          {
+            "od": 500,
+            "pkt": 0,
+            "opis": "≥ 500 ml/d"
+          }
+        ]
+      },
+      "sofa2.mozg": {
+        "skala": "SOFA-2",
+        "parametr": "GCS",
+        "jednostka": "pkt",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "uwaga": "Jakiekolwiek leczenie farmakologiczne majaczenia = co najmniej 1 pkt. Przy sedacji ostatni GCS sprzed sedacji; jeśli nieznany, 0.",
+        "przedzialy": [
+          {
+            "od": 15,
+            "pkt": 0,
+            "opis": "15"
+          },
+          {
+            "od": 13,
+            "do": 14,
+            "pkt": 1,
+            "opis": "13–14"
+          },
+          {
+            "od": 9,
+            "do": 12,
+            "pkt": 2,
+            "opis": "9–12"
+          },
+          {
+            "od": 6,
+            "do": 8,
+            "pkt": 3,
+            "opis": "6–8"
+          },
+          {
+            "od": 3,
+            "do": 5,
+            "pkt": 4,
+            "opis": "3–5"
+          }
+        ]
+      },
+      "sofa2.pf": {
+        "skala": "SOFA-2",
+        "parametr": "PaO2/FiO2",
+        "jednostka": "mmHg",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "uwaga": "Bez zaawansowanego wsparcia maksimum 2 pkt, chyba że wsparcie jest niedostępne lub wykluczone przez ograniczenie terapii. ECMO = 4 pkt.",
+        "bezWsparciaMaks": 2,
+        "przedzialy": [
+          {
+            "od": 300,
+            "odOstr": true,
+            "pkt": 0,
+            "opis": "> 300"
+          },
+          {
+            "od": 225,
+            "odOstr": true,
+            "do": 300,
+            "pkt": 1,
+            "opis": "≤ 300"
+          },
+          {
+            "od": 150,
+            "odOstr": true,
+            "do": 225,
+            "pkt": 2,
+            "opis": "≤ 225"
+          },
+          {
+            "od": 75,
+            "odOstr": true,
+            "do": 150,
+            "pkt": 3,
+            "wsparcie": true,
+            "opis": "≤ 150 + wsparcie"
+          },
+          {
+            "do": 75,
+            "pkt": 4,
+            "wsparcie": true,
+            "opis": "≤ 75 + wsparcie"
+          }
+        ]
+      },
+      "sofa2.sf": {
+        "skala": "SOFA-2",
+        "parametr": "SpO2/FiO2 (zamiennik)",
+        "jednostka": "",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "uwaga": "Tylko gdy brak PaO2 i SpO2 < 98%.",
+        "spo2Ponizej": 98,
+        "bezWsparciaMaks": 2,
+        "przedzialy": [
+          {
+            "od": 300,
+            "odOstr": true,
+            "pkt": 0,
+            "opis": "> 300"
+          },
+          {
+            "od": 250,
+            "odOstr": true,
+            "do": 300,
+            "pkt": 1,
+            "opis": "≤ 300"
+          },
+          {
+            "od": 200,
+            "odOstr": true,
+            "do": 250,
+            "pkt": 2,
+            "opis": "≤ 250"
+          },
+          {
+            "od": 120,
+            "odOstr": true,
+            "do": 200,
+            "pkt": 3,
+            "wsparcie": true,
+            "opis": "≤ 200 + wsparcie"
+          },
+          {
+            "do": 120,
+            "pkt": 4,
+            "wsparcie": true,
+            "opis": "≤ 120 + wsparcie"
+          }
+        ]
+      },
+      "sofa2.krazenie_map": {
+        "skala": "SOFA-2",
+        "parametr": "MAP, gdy leki wazoaktywne niedostępne lub wykluczone",
+        "jednostka": "mmHg",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "od": 70,
+            "pkt": 0,
+            "opis": "≥ 70"
+          },
+          {
+            "od": 60,
+            "do": 69,
+            "pkt": 1,
+            "opis": "60–69"
+          },
+          {
+            "od": 50,
+            "do": 59,
+            "pkt": 2,
+            "opis": "50–59"
+          },
+          {
+            "od": 40,
+            "do": 49,
+            "pkt": 3,
+            "opis": "40–49"
+          },
+          {
+            "do": 40,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 40"
+          }
+        ]
+      },
+      "sofa2.watroba": {
+        "skala": "SOFA-2",
+        "parametr": "Bilirubina",
+        "jednostka": "mg/dl",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 1.2,
+            "pkt": 0,
+            "opis": "≤ 1,2"
+          },
+          {
+            "od": 1.2,
+            "odOstr": true,
+            "do": 3,
+            "pkt": 1,
+            "opis": "≤ 3,0"
+          },
+          {
+            "od": 3,
+            "odOstr": true,
+            "do": 6,
+            "pkt": 2,
+            "opis": "≤ 6,0"
+          },
+          {
+            "od": 6,
+            "odOstr": true,
+            "do": 12,
+            "pkt": 3,
+            "opis": "≤ 12,0"
+          },
+          {
+            "od": 12,
+            "odOstr": true,
+            "pkt": 4,
+            "opis": "> 12,0"
+          }
+        ]
+      },
+      "sofa2.kreatynina": {
+        "skala": "SOFA-2",
+        "parametr": "Kreatynina",
+        "jednostka": "mg/dl",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 1.2,
+            "pkt": 0,
+            "opis": "≤ 1,2"
+          },
+          {
+            "od": 1.2,
+            "odOstr": true,
+            "do": 2,
+            "pkt": 1,
+            "opis": "≤ 2,0"
+          },
+          {
+            "od": 2,
+            "odOstr": true,
+            "do": 3.5,
+            "pkt": 2,
+            "opis": "≤ 3,5"
+          },
+          {
+            "od": 3.5,
+            "odOstr": true,
+            "pkt": 3,
+            "opis": "> 3,5"
+          }
+        ]
+      },
+      "sofa2.plytki": {
+        "skala": "SOFA-2",
+        "parametr": "Płytki",
+        "jednostka": "×10³/µl",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "od": 150,
+            "odOstr": true,
+            "pkt": 0,
+            "opis": "> 150"
+          },
+          {
+            "od": 100,
+            "odOstr": true,
+            "do": 150,
+            "pkt": 1,
+            "opis": "≤ 150"
+          },
+          {
+            "od": 80,
+            "odOstr": true,
+            "do": 100,
+            "pkt": 2,
+            "opis": "≤ 100"
+          },
+          {
+            "od": 50,
+            "odOstr": true,
+            "do": 80,
+            "pkt": 3,
+            "opis": "≤ 80"
+          },
+          {
+            "do": 50,
+            "pkt": 4,
+            "opis": "≤ 50"
+          }
+        ]
+      },
+      "kdigo.stosunek": {
+        "skala": "KDIGO AKI",
+        "parametr": "Kreatynina / wyjściowa",
+        "jednostka": "×",
+        "region": "INT",
+        "zrodlo": "KDIGO (zał. D)",
+        "status": "zatwierdzone",
+        "przedzialy": [
+          {
+            "do": 1.5,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 1,5"
+          },
+          {
+            "od": 1.5,
+            "do": 1.9,
+            "pkt": 1,
+            "opis": "×1,5–1,9"
+          },
+          {
+            "od": 2,
+            "do": 2.9,
+            "pkt": 2,
+            "opis": "×2,0–2,9"
+          },
+          {
+            "od": 3,
+            "pkt": 3,
+            "opis": "×3"
+          }
+        ]
+      }
+    },
+    "reguly": {
+      "news2.tlen": {
+        "skala": "NEWS2",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "bezTlenu": 0,
+        "tlenoterapia": 2
+      },
+      "news2.swiadomosc": {
+        "skala": "NEWS2",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "punkty": {
+          "A": 0,
+          "C": 3,
+          "V": 3,
+          "P": 3,
+          "U": 3
+        },
+        "opisy": {
+          "A": "Przytomny",
+          "C": "Nowe splątanie",
+          "V": "Reakcja na głos",
+          "P": "Reakcja na ból",
+          "U": "Brak reakcji"
+        }
+      },
+      "news2.reakcja": {
+        "skala": "NEWS2",
+        "region": "EU",
+        "zrodlo": "Royal College of Physicians, NEWS2, 2017",
+        "status": "zatwierdzone",
+        "pilnaOd": 5,
+        "naglaOd": 7,
+        "teksty": {
+          "zero": "Obserwacja co najmniej co 12 h.",
+          "niska": "Obserwacja co 4–6 h.",
+          "pilna": "Pilna ocena przez lekarza kompetentnego w stanach ostrych, pomiary co najmniej co godzinę.",
+          "nagla": "Ocena w trybie nagłym przez zespół z kompetencjami intensywnej terapii, monitorowanie ciągłe."
+        }
+      },
+      "sofa1996.krazenie": {
+        "skala": "SOFA (1996)",
+        "region": "INT",
+        "zrodlo": "SOFA 1996 (zał. B); dawki jako zasada – decyzja lekarza, zał. I pkt 25",
+        "status": "zatwierdzone",
+        "mapPonizej": 70,
+        "dopamina2Do": 5,
+        "dopamina3Powyzej": 5,
+        "dopamina4Powyzej": 15,
+        "adrenalinaProg": 0.1,
+        "noradrenalinaProg": 0.1,
+        "minCzasWlewuH": 1,
+        "jednostka": "mcg/kg/min"
+      },
+      "sofa1996.wsparcie": {
+        "skala": "SOFA (1996)",
+        "region": "INT",
+        "zrodlo": "Do ustalenia przez lekarza",
+        "status": "do weryfikacji",
+        "opis": "Co liczyć jako „wsparcie oddechowe” w SOFA (1996). Propozycja: jak zaawansowane wsparcie w SOFA-2 (HFNO, CPAP, BiPAP/NIV, wentylacja inwazyjna, przewlekła wentylacja domowa)."
+      },
+      "sofa2.wsparcie": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025",
+        "status": "zatwierdzone",
+        "tryby": [
+          "HFNO",
+          "CPAP",
+          "NIV",
+          "inwazyjna",
+          "domowa"
+        ]
+      },
+      "sofa2.mozg_ruchowa": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025",
+        "status": "do weryfikacji",
+        "opis": "Punktacja według samej odpowiedzi ruchowej, gdy nie da się ocenić trzech składowych GCS – brak tabeli w prompcie."
+      },
+      "sofa2.krazenie": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "mapBezLekow": 70,
+        "prog1": 0.2,
+        "prog2": 0.4,
+        "dopamina": [
+          20,
+          40
+        ],
+        "minCzasWlewuH": 1,
+        "jednostka": "mcg/kg/min (noradrenalina jako zasada)"
+      },
+      "sofa2.nerki_diureza": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "pkt1": {
+          "ponizej": 0.5,
+          "odH": 6
+        },
+        "pkt2": {
+          "ponizej": 0.5,
+          "odH": 12
+        },
+        "pkt3": {
+          "ponizej": 0.3,
+          "odH": 24
+        },
+        "anuriaH": 12,
+        "uwaga": "Liczone ze średniej z okresu zbiórki."
+      },
+      "sofa2.nerki_rrt": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025, tabela 2",
+        "status": "zatwierdzone",
+        "kreatyninaPowyzej": 1.2,
+        "diurezaPonizej": 0.3,
+        "diurezaPowyzejH": 6,
+        "potasOd": 6,
+        "phDo": 7.2,
+        "hco3Do": 12,
+        "uwaga": "Leczenie nerkozastępcze lub spełnione kryteria jego rozpoczęcia (także przewlekła dializoterapia) = 4 pkt."
+      },
+      "sofa2.braki": {
+        "skala": "SOFA-2",
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025",
+        "status": "zatwierdzone",
+        "brakPierwszaDoba": 0,
+        "uwaga": "Brakujące dane w pierwszej dobie = 0 pkt. SOFA-2 walidowano wyłącznie u chorych w OIT; bez przewidywanej śmiertelności."
+      },
+      "kdigo.inne": {
+        "skala": "KDIGO AKI",
+        "region": "INT",
+        "zrodlo": "KDIGO (zał. D)",
+        "status": "zatwierdzone",
+        "wzrost48h": 0.3,
+        "kreatyninaSt3": 4,
+        "diureza": {
+          "st1": {
+            "ponizej": 0.5,
+            "odH": 6
+          },
+          "st2": {
+            "ponizej": 0.5,
+            "odH": 12
+          },
+          "st3": {
+            "ponizej": 0.3,
+            "odH": 24
+          },
+          "anuriaH": 12
+        }
+      },
+      "noradrenalina.sole": {
+        "region": "INT",
+        "zrodlo": "Ranzani i wsp., JAMA 2025 (zał. B)",
+        "status": "zatwierdzone",
+        "opis": "1 mg zasady = 2 mg jednowodnego dwuwinianu = 1,89 mg bezwodnego dwuwinianu = 1,22 mg chlorowodorku",
+        "mgSoliNaMgZasady": {
+          "zasada": 1,
+          "jednowodny dwuwinian": 2,
+          "bezwodny dwuwinian": 1.89,
+          "chlorowodorek": 1.22
+        }
+      },
+      "progiAlarmowe": {
+        "region": "lokalne",
+        "zrodlo": "Prompt pkt 7, decyzja lekarza 6.12.2026 (zał. I pkt 26); edytowalne w Ustawieniach",
+        "status": "zatwierdzone",
+        "spo2Ponizej": 85,
+        "mapPonizej": 60,
+        "gcsDo": 8
+      },
+      "mleczany": {
+        "region": "INT",
+        "zrodlo": "Surviving Sepsis Campaign 2026 (zał. D)",
+        "status": "zatwierdzone",
+        "hipoperfuzjaPowyzej": 2
+      },
+      "crt": {
+        "region": "INT",
+        "zrodlo": "Surviving Sepsis Campaign 2026 (zał. D)",
+        "status": "zatwierdzone",
+        "nieprawidlowyPowyzejS": 3,
+        "uciskS": 10,
+        "zaklocenia": "Temperatura otoczenia i skóry, oświetlenie, pigmentacja skóry, wiek, technika."
+      },
+      "marmurkowatosc": {
+        "region": "EU",
+        "zrodlo": "Zał. D",
+        "status": "zatwierdzone",
+        "stopnie": [
+          "0 – brak",
+          "1 – plama wielkości monety",
+          "2 – do górnego brzegu rzepki",
+          "3 – do połowy uda",
+          "4 – do pachwiny",
+          "5 – powyżej pachwiny"
+        ]
+      },
+      "glikemia": {
+        "region": "EU/USA",
+        "zrodlo": "JBDS-IC (oddział); SCCM 2024 (chorzy krytycznie chorzy, USA) – zał. D",
+        "status": "zatwierdzone",
+        "hipoglikemiaPonizej": 70,
+        "oddzialCel": [
+          110,
+          180
+        ],
+        "oddzialAkceptowalny": [
+          70,
+          215
+        ],
+        "krytyczniLeczenieOd": 180,
+        "krytyczniCel": [
+          140,
+          180
+        ],
+        "ostrzezenie": "Glukometr włośniczkowy jest niewiarygodny we wstrząsie i przy katecholaminach; preferuj próbkę tętniczą lub żylną z analizatora."
+      },
+      "kwasicaKetonowa": {
+        "region": "INT",
+        "zrodlo": "Konsensus ADA/EASD/JBDS 2024 (zał. D)",
+        "status": "zatwierdzone",
+        "glikemiaOd": 200,
+        "ketonyOd": 3,
+        "phPonizej": 7.3,
+        "hco3Ponizej": 18,
+        "hco3PonizejJBDS": 15,
+        "ciezka": {
+          "phPonizej": 7,
+          "hco3Ponizej": 10,
+          "ketonyPowyzej": 6
+        }
+      },
+      "hhs": {
+        "region": "EU/INT",
+        "zrodlo": "JBDS; konsensus 2024",
+        "status": "do weryfikacji",
+        "opis": "Kryteria stanu hiperglikemiczno-hiperosmolalnego – do weryfikacji (zał. F pkt 9)."
+      },
+      "masaNalezna": {
+        "region": "INT/USA",
+        "zrodlo": "ARDSNet (przewidywana masa ciała); decyzja lekarza 6.12.2026",
+        "status": "zatwierdzone",
+        "M": 50,
+        "K": 45.5,
+        "wspolczynnik": 0.91,
+        "wzrostBazowy": 152.4,
+        "minimumStala": true,
+        "opis": "Mężczyźni 50 + 0,91 × (wzrost − 152,4); kobiety 45,5 + 0,91 × (wzrost − 152,4); przy wzroście < 152,4 cm minimum 50 / 45,5 kg."
+      },
+      "egfr": {
+        "region": "EU",
+        "zrodlo": "CKD-EPI 2009 bez współczynnika rasy (Levey i wsp., Ann Intern Med 2009; EFLM 2023); zatwierdzone 6.12.2026",
+        "status": "zatwierdzone",
+        "stala": 141,
+        "kobietyMnoznik": 1.018,
+        "kappa": {
+          "K": 0.7,
+          "M": 0.9
+        },
+        "alfa": {
+          "K": -0.329,
+          "M": -0.411
+        },
+        "wykladnikPowyzej": -1.209,
+        "wiekPodstawa": 0.993,
+        "ostrzezenie": "Niewiarygodne przy zmieniającej się kreatyninie."
+      },
+      "przeliczniki": {
+        "region": "INT",
+        "zrodlo": "Zatwierdzone przez lekarza 6.12.2026 (zał. I pkt 28)",
+        "status": "zatwierdzone",
+        "kreatyninaUmolNaMgdl": 88.4,
+        "bilirubinaUmolNaMgdl": 17.1,
+        "glukozaMgdlNaMmol": 18,
+        "mocznikMgdlNaMmol": 6,
+        "bunZMocznikMgdl": 0.467,
+        "bunZMocznikMmol": 2.8
+      },
+      "at4": {
+        "region": "EU",
+        "zrodlo": "4AT (the4AT.com); zatwierdzone 6.12.2026",
+        "status": "zatwierdzone",
+        "pozycje": [
+          {
+            "id": "przytomnosc",
+            "nazwa": "1. Przytomność (obserwacja)",
+            "opcje": [
+              [
+                "Prawidłowa lub krótka senność < 10 s po obudzeniu",
+                0
+              ],
+              [
+                "Wyraźnie nieprawidłowa",
+                4
+              ]
+            ]
+          },
+          {
+            "id": "amt4",
+            "nazwa": "2. AMT4: wiek, data urodzenia, miejsce, bieżący rok",
+            "opcje": [
+              [
+                "Bez błędów",
+                0
+              ],
+              [
+                "1 błąd",
+                1
+              ],
+              [
+                "≥ 2 błędy lub niemożliwe do oceny",
+                2
+              ]
+            ]
+          },
+          {
+            "id": "uwaga",
+            "nazwa": "3. Uwaga: miesiące wstecz od grudnia",
+            "opcje": [
+              [
+                "≥ 7 miesięcy poprawnie",
+                0
+              ],
+              [
+                "Zaczyna, ale < 7, lub odmawia",
+                1
+              ],
+              [
+                "Niemożliwe do oceny",
+                2
+              ]
+            ]
+          },
+          {
+            "id": "zmiana",
+            "nazwa": "4. Ostra zmiana lub zmienny przebieg (ostatnie 2 tygodnie, nadal w ostatnich 24 h)",
+            "opcje": [
+              [
+                "Nie",
+                0
+              ],
+              [
+                "Tak",
+                4
+              ]
+            ]
+          }
+        ],
+        "interpretacja": [
+          [
+            4,
+            "Możliwe majaczenie ± zaburzenia poznawcze"
+          ],
+          [
+            1,
+            "Możliwe zaburzenia poznawcze"
+          ],
+          [
+            0,
+            "Majaczenie lub ciężkie zaburzenia poznawcze mało prawdopodobne"
+          ]
+        ]
+      },
+      "rass": {
+        "region": "INT",
+        "zrodlo": "Sessler i wsp., Am J Respir Crit Care Med 2002; zatwierdzone 6.12.2026",
+        "status": "zatwierdzone",
+        "poziomy": [
+          [
+            4,
+            "Agresywny",
+            "Jawnie agresywny lub gwałtowny; bezpośrednie zagrożenie dla personelu"
+          ],
+          [
+            3,
+            "Bardzo pobudzony",
+            "Wyciąga lub usuwa rurki lub cewniki albo zachowuje się agresywnie wobec personelu"
+          ],
+          [
+            2,
+            "Pobudzony",
+            "Częste bezcelowe ruchy lub niesynchronizacja z respiratorem"
+          ],
+          [
+            1,
+            "Niespokojny",
+            "Lęk lub obawa, ruchy niegwałtowne i nieagresywne"
+          ],
+          [
+            0,
+            "Przytomny i spokojny",
+            ""
+          ],
+          [
+            -1,
+            "Senny",
+            "Niecałkowicie przytomny; na głos budzi się na > 10 s z kontaktem wzrokowym"
+          ],
+          [
+            -2,
+            "Płytka sedacja",
+            "Na głos budzi się krótko (< 10 s) z kontaktem wzrokowym"
+          ],
+          [
+            -3,
+            "Umiarkowana sedacja",
+            "Na głos jakikolwiek ruch, bez kontaktu wzrokowego"
+          ],
+          [
+            -4,
+            "Głęboka sedacja",
+            "Brak reakcji na głos, jakikolwiek ruch na bodziec fizyczny"
+          ],
+          [
+            -5,
+            "Brak reakcji",
+            "Brak reakcji na głos i bodziec fizyczny"
+          ]
+        ]
+      }
+    },
+    "karty": {
+      "przedIntubacja": {
+        "tytul": "Przed intubacją",
+        "region": "INT/EU",
+        "zrodlo": "Międzynarodowy konsensus delficki 2024; DAS 2025",
+        "status": "zatwierdzone",
+        "punkty": [
+          "Zespół co najmniej 3 osób, w tym 2 osoby od dróg oddechowych",
+          "Lista kontrolna",
+          "Optymalizacja hemodynamiczna przed indukcją",
+          "Preoksygenacja z użyciem NIV, jeśli nie ma przeciwwskazań",
+          "Wideolaryngoskop przy pierwszej próbie",
+          "Kapnografia z krzywą"
+        ]
+      },
+      "wsparcieOddechowe": {
+        "tytul": "Wsparcie oddechowe",
+        "region": "EU",
+        "zrodlo": "ESICM 2023; ERS 2022; ERS/ATS 2017; BTS 2017",
+        "status": "zatwierdzone",
+        "punkty": [
+          "Cele SpO2 (BTS 2017): 94–98% u większości dorosłych; 88–92% przy ryzyku hiperkapnicznej niewydolności oddechowej",
+          "Ostra hipoksemiczna niewydolność oddechowa bez przewlekłej choroby płuc: HFNO zamiast tlenoterapii konwencjonalnej (ESICM 2023 – zalecenie silne; ERS 2022 – warunkowe). ERS 2022: HFNO przed NIV",
+          "POChP z kwasicą hiperkapniczną: NIV przy pH ≤ 7,35 i PaCO2 > 45 mmHg mimo leczenia standardowego (ERS/ATS 2017); próba NIV przed HFNO (ERS 2022)",
+          "ESICM 2023 nie wydała zalecenia co do NIV/CPAP w niewydolności hipoksemicznej",
+          "ARDS: ESICM 2023 – definicja berlińska (wentylacja z PEEP ≥ 5 cmH2O); u chorego niezaintubowanego: „ostra hipoksemiczna niewydolność oddechowa”",
+          "FiO2 szacowane: zawsze etykieta „szacunek”; maska z rezerwuarem nie daje FiO2 1,0"
+        ]
+      },
+      "krazenieSepsa": {
+        "tytul": "Krążenie i sepsa",
+        "region": "INT/EU",
+        "zrodlo": "Surviving Sepsis Campaign 2026; ESICM 2025",
+        "status": "zatwierdzone",
+        "punkty": [
+          "Hipoperfuzja: MAP < 65 mmHg, SBP < 90 mmHg, względna hipotensja lub mleczany > 2 mmol/l",
+          "Cel MAP początkowo 65 mmHg; u osób ≥ 65 lat sugerowane 60–65 mmHg (zalecenie warunkowe) – cel wpisujesz sam",
+          "Płyny: SSC 2026 – co najmniej 30 ml/kg krystaloidu w ciągu 3 h przy hipoperfuzji lub wstrząsie (warunkowe; masa należna przy BMI > 30); ESICM – do 30 ml/kg. Aplikacja nie liczy objętości",
+          "Krystaloidy zbilansowane zamiast 0,9% NaCl",
+          "Przed kolejnymi płynami: ocena odpowiedzi na płyny, testy dynamiczne (ESICM 2025); bierne uniesienie nóg: wzrost objętości wyrzutowej o 10–15% = odpowiedź",
+          "Katecholaminy obwodowo: SSC 2026 sugeruje rozpoczęcie obwodowo zamiast czekania na dostęp centralny, przy częstej kontroli wkłucia",
+          "Antybiotyk: ≤ 1 h przy możliwym wstrząsie septycznym oraz prawdopodobnej lub pewnej sepsie; przy możliwej sepsie bez wstrząsu szybka diagnostyka i antybiotyk ≤ 3 h, jeśli podejrzenie się utrzymuje"
+        ]
+      },
+      "poROSC": {
+        "tytul": "Po ROSC",
+        "region": "EU",
+        "zrodlo": "ERC-ESICM; treść wydania 2025 DO WERYFIKACJI",
+        "status": "zatwierdzone",
+        "punkty": [
+          "EKG 12-odprowadzeniowe",
+          "SpO2 94–98% lub PaO2 10–13 kPa",
+          "MAP > 65 mmHg",
+          "Normokapnia",
+          "Zapobieganie gorączce (> 37,7 °C) przez co najmniej 72 h",
+          "Rokowanie neurologiczne nie wcześniej niż po 72 h i wielomodalnie"
+        ]
+      },
+      "profilaktykaKrwawienia": {
+        "tytul": "Profilaktyka krwawienia z przewodu pokarmowego",
+        "region": "EU",
+        "zrodlo": "BMJ Rapid Recommendation 2020 (SSAI); wytyczne skandynawskie 2026",
+        "status": "zatwierdzone",
+        "punkty": [
+          "Tylko przy ryzyku istotnego krwawienia > 4%: w praktyce koagulopatia, wstrząs lub przewlekła choroba wątroby",
+          "Odstaw, gdy czynniki ryzyka ustąpią"
+        ]
+      },
+      "priorytetyPrzyjecia": {
+        "tytul": "Priorytet przyjęcia",
+        "region": "USA",
+        "zrodlo": "Model priorytetów SCCM 1999; niezwalidowany; służy do opisu, nie do automatycznej decyzji",
+        "status": "zatwierdzone",
+        "punkty": [
+          "1 – stan krytyczny, chory niestabilny; wymaga intensywnego leczenia i monitorowania niedostępnych poza OIT; zwykle bez ograniczeń terapii",
+          "2 – wymaga intensywnego monitorowania i może wymagać natychmiastowej interwencji",
+          "3 – stan krytyczny, ale zmniejszona szansa wyzdrowienia z powodu choroby podstawowej lub ciężkości ostrej choroby; możliwe ograniczenia zakresu terapii",
+          "4 – przyjęcie zwykle niezasadne: stan zbyt dobry (równie dobry wynik poza OIT) albo choroba nieodwracalna i zgon nieuchronny"
+        ]
+      },
+      "poziomOpieki": {
+        "tytul": "Poziom opieki",
+        "region": "EU",
+        "zrodlo": "ESICM",
+        "status": "zatwierdzone",
+        "punkty": [
+          "I – dysfunkcja narządowa wymagająca ciągłego monitorowania i niewielkiego wsparcia",
+          "II – wsparcie jednego ostro niewydolnego narządu",
+          "III – niewydolność wielonarządowa"
+        ],
+        "uwaga": "Odpowiednik brytyjski 0–3: przyporządkowanie do weryfikacji."
+      }
+    }
+  }
+}
