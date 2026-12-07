@@ -1,9 +1,9 @@
 {
   "meta": {
     "nazwa": "KonsultOIT – merytoryka",
-    "wersja": "1.0.0",
-    "data": "2026-12-06",
-    "odcisk": "dffeda9b0f3c413a8e638c17ab687e828d52cec1d7fb2d04851d03c53fe6c336",
+    "wersja": "1.2.0",
+    "data": "2026-12-07",
+    "odcisk": "de634ba88edfb23313b7390ef348e8b48ef5e20baca02efe32e41edb2ecc4ede",
     "dziennik": [
       {
         "wersja": "1.0.0",
@@ -13,6 +13,24 @@
         "jest": "Pierwsza wersja: NEWS2, SOFA (1996), SOFA-2, KDIGO, karty z zał. A, B, D; decyzje lekarza z zał. I (masa należna, eGFR, 4AT, RASS, przeliczniki, R1, progi alarmowe)",
         "zrodlo": "Prompt KonsultOIT, zał. A–I",
         "decyzja": "lekarz, 6.12.2026"
+      },
+      {
+        "wersja": "1.1.0",
+        "data": "2026-12-07",
+        "pozycja": "SAPS II, APACHE II, tryb resuscytacji",
+        "bylo": "—",
+        "jest": "Tabele SAPS II (zał. C) i APACHE II (zał. H) wdrożone na prośbę lekarza (kalkulator jak ClinCalc); wzór gradientu A–a i czasy ALS (ERC 2025) jako propozycje do zatwierdzenia",
+        "zrodlo": "Prompt zał. C, H; ERC 2025 ALS",
+        "decyzja": "lekarz, 7.12.2026 (prośba o kalkulator i tryb jak Resus Time)"
+      },
+      {
+        "wersja": "1.2.0",
+        "data": "2026-12-07",
+        "pozycja": "APACHE II (gradient A–a, śmiertelność), SOFA (śmiertelność), SAPS II (wentylacja), resuscytacja",
+        "bylo": "gradient A–a i czasy ALS: do weryfikacji; brak śmiertelności APACHE II i SOFA",
+        "jest": "Zatwierdzone: wzór gradientu A–a, czasy ERC 2025, definicja wentylacji w SAPS II. Dodane: śmiertelność APACHE II (równanie Knausa 1985 z wagami kategorii diagnostycznych) i SOFA (tabela Ferreira 2001)",
+        "zrodlo": "Knaus 1985; Ferreira 2001; ERC 2025",
+        "decyzja": "lekarz, 7.12.2026 („Wszystkie 5 pytań zatwierdzam”)"
       }
     ]
   },
@@ -854,6 +872,995 @@
             "opis": "×3"
           }
         ]
+      },
+      "saps2.wiek": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Wiek",
+        "jednostka": "lata",
+        "przedzialy": [
+          {
+            "do": 40,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 40"
+          },
+          {
+            "od": 40,
+            "do": 59,
+            "pkt": 7,
+            "opis": "40–59"
+          },
+          {
+            "od": 60,
+            "do": 69,
+            "pkt": 12,
+            "opis": "60–69"
+          },
+          {
+            "od": 70,
+            "do": 74,
+            "pkt": 15,
+            "opis": "70–74"
+          },
+          {
+            "od": 75,
+            "do": 79,
+            "pkt": 16,
+            "opis": "75–79"
+          },
+          {
+            "od": 80,
+            "pkt": 18,
+            "opis": "≥ 80"
+          }
+        ]
+      },
+      "saps2.hr": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Tętno",
+        "jednostka": "/min",
+        "przedzialy": [
+          {
+            "do": 40,
+            "doOstr": true,
+            "pkt": 11,
+            "opis": "< 40"
+          },
+          {
+            "od": 40,
+            "do": 69,
+            "pkt": 2,
+            "opis": "40–69"
+          },
+          {
+            "od": 70,
+            "do": 119,
+            "pkt": 0,
+            "opis": "70–119"
+          },
+          {
+            "od": 120,
+            "do": 159,
+            "pkt": 4,
+            "opis": "120–159"
+          },
+          {
+            "od": 160,
+            "pkt": 7,
+            "opis": "≥ 160"
+          }
+        ]
+      },
+      "saps2.sbp": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Ciśnienie skurczowe",
+        "jednostka": "mmHg",
+        "przedzialy": [
+          {
+            "do": 70,
+            "doOstr": true,
+            "pkt": 13,
+            "opis": "< 70"
+          },
+          {
+            "od": 70,
+            "do": 99,
+            "pkt": 5,
+            "opis": "70–99"
+          },
+          {
+            "od": 100,
+            "do": 199,
+            "pkt": 0,
+            "opis": "100–199"
+          },
+          {
+            "od": 200,
+            "pkt": 2,
+            "opis": "≥ 200"
+          }
+        ]
+      },
+      "saps2.temp": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Temperatura",
+        "jednostka": "°C",
+        "przedzialy": [
+          {
+            "do": 39,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 39"
+          },
+          {
+            "od": 39,
+            "pkt": 3,
+            "opis": "≥ 39"
+          }
+        ]
+      },
+      "saps2.gcs": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "GCS",
+        "jednostka": "pkt",
+        "przedzialy": [
+          {
+            "od": 14,
+            "do": 15,
+            "pkt": 0,
+            "opis": "14–15"
+          },
+          {
+            "od": 11,
+            "do": 13,
+            "pkt": 5,
+            "opis": "11–13"
+          },
+          {
+            "od": 9,
+            "do": 10,
+            "pkt": 7,
+            "opis": "9–10"
+          },
+          {
+            "od": 6,
+            "do": 8,
+            "pkt": 13,
+            "opis": "6–8"
+          },
+          {
+            "do": 6,
+            "doOstr": true,
+            "pkt": 26,
+            "opis": "< 6"
+          }
+        ]
+      },
+      "saps2.pf": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "PaO2/FiO2 (tylko przy wentylacji lub CPAP)",
+        "jednostka": "mmHg",
+        "uwaga": "Bez wentylacji ani CPAP = 0 pkt.",
+        "przedzialy": [
+          {
+            "do": 100,
+            "doOstr": true,
+            "pkt": 11,
+            "opis": "< 100"
+          },
+          {
+            "od": 100,
+            "do": 199,
+            "pkt": 9,
+            "opis": "100–199"
+          },
+          {
+            "od": 200,
+            "pkt": 6,
+            "opis": "≥ 200"
+          }
+        ]
+      },
+      "saps2.mocznik": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Mocznik",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "do": 10,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 10"
+          },
+          {
+            "od": 10,
+            "do": 29.9,
+            "pkt": 6,
+            "opis": "10–29,9"
+          },
+          {
+            "od": 30,
+            "pkt": 10,
+            "opis": "≥ 30"
+          }
+        ]
+      },
+      "saps2.diureza": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Diureza dobowa",
+        "jednostka": "l/d",
+        "uwaga": "Tylko przy zbiórce co najmniej 24 h.",
+        "przedzialy": [
+          {
+            "do": 0.5,
+            "doOstr": true,
+            "pkt": 11,
+            "opis": "< 0,5"
+          },
+          {
+            "od": 0.5,
+            "do": 0.999,
+            "pkt": 4,
+            "opis": "0,5–0,999"
+          },
+          {
+            "od": 1,
+            "pkt": 0,
+            "opis": "≥ 1,0"
+          }
+        ]
+      },
+      "saps2.sod": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Sód",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "do": 125,
+            "doOstr": true,
+            "pkt": 5,
+            "opis": "< 125"
+          },
+          {
+            "od": 125,
+            "do": 144,
+            "pkt": 0,
+            "opis": "125–144"
+          },
+          {
+            "od": 145,
+            "pkt": 1,
+            "opis": "≥ 145"
+          }
+        ]
+      },
+      "saps2.potas": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Potas",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "do": 3,
+            "doOstr": true,
+            "pkt": 3,
+            "opis": "< 3,0"
+          },
+          {
+            "od": 3,
+            "do": 4.9,
+            "pkt": 0,
+            "opis": "3,0–4,9"
+          },
+          {
+            "od": 5,
+            "pkt": 3,
+            "opis": "≥ 5,0"
+          }
+        ]
+      },
+      "saps2.hco3": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "HCO3-",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "do": 15,
+            "doOstr": true,
+            "pkt": 6,
+            "opis": "< 15"
+          },
+          {
+            "od": 15,
+            "do": 19,
+            "pkt": 3,
+            "opis": "15–19"
+          },
+          {
+            "od": 20,
+            "pkt": 0,
+            "opis": "≥ 20"
+          }
+        ]
+      },
+      "saps2.bilirubina": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Bilirubina",
+        "jednostka": "µmol/l",
+        "przedzialy": [
+          {
+            "do": 68.4,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 68,4"
+          },
+          {
+            "od": 68.4,
+            "do": 102.5,
+            "pkt": 4,
+            "opis": "68,4–102,5"
+          },
+          {
+            "od": 102.6,
+            "pkt": 9,
+            "opis": "≥ 102,6"
+          }
+        ]
+      },
+      "saps2.wbc": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "parametr": "Leukocyty",
+        "jednostka": "×10³/µl",
+        "przedzialy": [
+          {
+            "do": 1,
+            "doOstr": true,
+            "pkt": 12,
+            "opis": "< 1,0"
+          },
+          {
+            "od": 1,
+            "do": 19.9,
+            "pkt": 0,
+            "opis": "1,0–19,9"
+          },
+          {
+            "od": 20,
+            "pkt": 3,
+            "opis": "≥ 20"
+          }
+        ]
+      },
+      "apache2.temp": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Temperatura",
+        "jednostka": "°C",
+        "przedzialy": [
+          {
+            "od": 41,
+            "pkt": 4,
+            "opis": "≥ 41"
+          },
+          {
+            "od": 39,
+            "do": 40.9,
+            "pkt": 3,
+            "opis": "39–40,9"
+          },
+          {
+            "od": 38.5,
+            "do": 38.9,
+            "pkt": 1,
+            "opis": "38,5–38,9"
+          },
+          {
+            "od": 36,
+            "do": 38.4,
+            "pkt": 0,
+            "opis": "36–38,4"
+          },
+          {
+            "od": 34,
+            "do": 35.9,
+            "pkt": 1,
+            "opis": "34–35,9"
+          },
+          {
+            "od": 32,
+            "do": 33.9,
+            "pkt": 2,
+            "opis": "32–33,9"
+          },
+          {
+            "od": 30,
+            "do": 31.9,
+            "pkt": 3,
+            "opis": "30–31,9"
+          },
+          {
+            "do": 29.9,
+            "pkt": 4,
+            "opis": "≤ 29,9"
+          }
+        ]
+      },
+      "apache2.map": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "MAP",
+        "jednostka": "mmHg",
+        "przedzialy": [
+          {
+            "od": 160,
+            "pkt": 4,
+            "opis": "≥ 160"
+          },
+          {
+            "od": 130,
+            "do": 159,
+            "pkt": 3,
+            "opis": "130–159"
+          },
+          {
+            "od": 110,
+            "do": 129,
+            "pkt": 2,
+            "opis": "110–129"
+          },
+          {
+            "od": 70,
+            "do": 109,
+            "pkt": 0,
+            "opis": "70–109"
+          },
+          {
+            "od": 50,
+            "do": 69,
+            "pkt": 2,
+            "opis": "50–69"
+          },
+          {
+            "do": 49,
+            "pkt": 4,
+            "opis": "≤ 49"
+          }
+        ]
+      },
+      "apache2.hr": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Tętno",
+        "jednostka": "/min",
+        "przedzialy": [
+          {
+            "od": 180,
+            "pkt": 4,
+            "opis": "≥ 180"
+          },
+          {
+            "od": 140,
+            "do": 179,
+            "pkt": 3,
+            "opis": "140–179"
+          },
+          {
+            "od": 110,
+            "do": 139,
+            "pkt": 2,
+            "opis": "110–139"
+          },
+          {
+            "od": 70,
+            "do": 109,
+            "pkt": 0,
+            "opis": "70–109"
+          },
+          {
+            "od": 55,
+            "do": 69,
+            "pkt": 2,
+            "opis": "55–69"
+          },
+          {
+            "od": 40,
+            "do": 54,
+            "pkt": 3,
+            "opis": "40–54"
+          },
+          {
+            "do": 39,
+            "pkt": 4,
+            "opis": "≤ 39"
+          }
+        ]
+      },
+      "apache2.rr": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Częstość oddechów",
+        "jednostka": "/min",
+        "przedzialy": [
+          {
+            "od": 50,
+            "pkt": 4,
+            "opis": "≥ 50"
+          },
+          {
+            "od": 35,
+            "do": 49,
+            "pkt": 3,
+            "opis": "35–49"
+          },
+          {
+            "od": 25,
+            "do": 34,
+            "pkt": 1,
+            "opis": "25–34"
+          },
+          {
+            "od": 12,
+            "do": 24,
+            "pkt": 0,
+            "opis": "12–24"
+          },
+          {
+            "od": 10,
+            "do": 11,
+            "pkt": 1,
+            "opis": "10–11"
+          },
+          {
+            "od": 6,
+            "do": 9,
+            "pkt": 2,
+            "opis": "6–9"
+          },
+          {
+            "do": 5,
+            "pkt": 4,
+            "opis": "≤ 5"
+          }
+        ]
+      },
+      "apache2.aado2": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Gradient pęcherzykowo-tętniczy (FiO2 ≥ 0,5)",
+        "jednostka": "mmHg",
+        "przedzialy": [
+          {
+            "od": 500,
+            "pkt": 4,
+            "opis": "≥ 500"
+          },
+          {
+            "od": 350,
+            "do": 499,
+            "pkt": 3,
+            "opis": "350–499"
+          },
+          {
+            "od": 200,
+            "do": 349,
+            "pkt": 2,
+            "opis": "200–349"
+          },
+          {
+            "do": 200,
+            "doOstr": true,
+            "pkt": 0,
+            "opis": "< 200"
+          }
+        ]
+      },
+      "apache2.pao2": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "PaO2 (FiO2 < 0,5)",
+        "jednostka": "mmHg",
+        "przedzialy": [
+          {
+            "od": 70,
+            "odOstr": true,
+            "pkt": 0,
+            "opis": "> 70"
+          },
+          {
+            "od": 61,
+            "do": 70,
+            "pkt": 1,
+            "opis": "61–70"
+          },
+          {
+            "od": 55,
+            "do": 60,
+            "pkt": 3,
+            "opis": "55–60"
+          },
+          {
+            "do": 55,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 55"
+          }
+        ]
+      },
+      "apache2.ph": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "pH tętnicze",
+        "jednostka": "",
+        "przedzialy": [
+          {
+            "od": 7.7,
+            "pkt": 4,
+            "opis": "≥ 7,70"
+          },
+          {
+            "od": 7.6,
+            "do": 7.69,
+            "pkt": 3,
+            "opis": "7,60–7,69"
+          },
+          {
+            "od": 7.5,
+            "do": 7.59,
+            "pkt": 1,
+            "opis": "7,50–7,59"
+          },
+          {
+            "od": 7.33,
+            "do": 7.49,
+            "pkt": 0,
+            "opis": "7,33–7,49"
+          },
+          {
+            "od": 7.25,
+            "do": 7.32,
+            "pkt": 2,
+            "opis": "7,25–7,32"
+          },
+          {
+            "od": 7.15,
+            "do": 7.24,
+            "pkt": 3,
+            "opis": "7,15–7,24"
+          },
+          {
+            "do": 7.15,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 7,15"
+          }
+        ]
+      },
+      "apache2.sod": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Sód",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "od": 180,
+            "pkt": 4,
+            "opis": "≥ 180"
+          },
+          {
+            "od": 160,
+            "do": 179,
+            "pkt": 3,
+            "opis": "160–179"
+          },
+          {
+            "od": 155,
+            "do": 159,
+            "pkt": 2,
+            "opis": "155–159"
+          },
+          {
+            "od": 150,
+            "do": 154,
+            "pkt": 1,
+            "opis": "150–154"
+          },
+          {
+            "od": 130,
+            "do": 149,
+            "pkt": 0,
+            "opis": "130–149"
+          },
+          {
+            "od": 120,
+            "do": 129,
+            "pkt": 2,
+            "opis": "120–129"
+          },
+          {
+            "od": 111,
+            "do": 119,
+            "pkt": 3,
+            "opis": "111–119"
+          },
+          {
+            "do": 110,
+            "pkt": 4,
+            "opis": "≤ 110"
+          }
+        ]
+      },
+      "apache2.potas": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Potas",
+        "jednostka": "mmol/l",
+        "przedzialy": [
+          {
+            "od": 7,
+            "pkt": 4,
+            "opis": "≥ 7,0"
+          },
+          {
+            "od": 6,
+            "do": 6.9,
+            "pkt": 3,
+            "opis": "6,0–6,9"
+          },
+          {
+            "od": 5.5,
+            "do": 5.9,
+            "pkt": 1,
+            "opis": "5,5–5,9"
+          },
+          {
+            "od": 3.5,
+            "do": 5.4,
+            "pkt": 0,
+            "opis": "3,5–5,4"
+          },
+          {
+            "od": 3,
+            "do": 3.4,
+            "pkt": 1,
+            "opis": "3,0–3,4"
+          },
+          {
+            "od": 2.5,
+            "do": 2.9,
+            "pkt": 2,
+            "opis": "2,5–2,9"
+          },
+          {
+            "do": 2.5,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 2,5"
+          }
+        ]
+      },
+      "apache2.kreatynina": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Kreatynina",
+        "jednostka": "mg/dl",
+        "uwaga": "Punkty podwajane przy ostrej niewydolności nerek.",
+        "przedzialy": [
+          {
+            "od": 3.5,
+            "pkt": 4,
+            "opis": "≥ 3,5"
+          },
+          {
+            "od": 2,
+            "do": 3.4,
+            "pkt": 3,
+            "opis": "2,0–3,4"
+          },
+          {
+            "od": 1.5,
+            "do": 1.9,
+            "pkt": 2,
+            "opis": "1,5–1,9"
+          },
+          {
+            "od": 0.6,
+            "do": 1.4,
+            "pkt": 0,
+            "opis": "0,6–1,4"
+          },
+          {
+            "do": 0.6,
+            "doOstr": true,
+            "pkt": 2,
+            "opis": "< 0,6"
+          }
+        ]
+      },
+      "apache2.ht": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Hematokryt",
+        "jednostka": "%",
+        "przedzialy": [
+          {
+            "od": 60,
+            "pkt": 4,
+            "opis": "≥ 60"
+          },
+          {
+            "od": 50,
+            "do": 59.9,
+            "pkt": 2,
+            "opis": "50–59,9"
+          },
+          {
+            "od": 46,
+            "do": 49.9,
+            "pkt": 1,
+            "opis": "46–49,9"
+          },
+          {
+            "od": 30,
+            "do": 45.9,
+            "pkt": 0,
+            "opis": "30–45,9"
+          },
+          {
+            "od": 20,
+            "do": 29.9,
+            "pkt": 2,
+            "opis": "20–29,9"
+          },
+          {
+            "do": 20,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 20"
+          }
+        ]
+      },
+      "apache2.wbc": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Leukocyty",
+        "jednostka": "×10³/µl",
+        "przedzialy": [
+          {
+            "od": 40,
+            "pkt": 4,
+            "opis": "≥ 40"
+          },
+          {
+            "od": 20,
+            "do": 39.9,
+            "pkt": 2,
+            "opis": "20–39,9"
+          },
+          {
+            "od": 15,
+            "do": 19.9,
+            "pkt": 1,
+            "opis": "15–19,9"
+          },
+          {
+            "od": 3,
+            "do": 14.9,
+            "pkt": 0,
+            "opis": "3–14,9"
+          },
+          {
+            "od": 1,
+            "do": 2.9,
+            "pkt": 2,
+            "opis": "1–2,9"
+          },
+          {
+            "do": 1,
+            "doOstr": true,
+            "pkt": 4,
+            "opis": "< 1"
+          }
+        ]
+      },
+      "apache2.wiek": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "parametr": "Wiek",
+        "jednostka": "lata",
+        "przedzialy": [
+          {
+            "do": 44,
+            "pkt": 0,
+            "opis": "≤ 44"
+          },
+          {
+            "od": 45,
+            "do": 54,
+            "pkt": 2,
+            "opis": "45–54"
+          },
+          {
+            "od": 55,
+            "do": 64,
+            "pkt": 3,
+            "opis": "55–64"
+          },
+          {
+            "od": 65,
+            "do": 74,
+            "pkt": 5,
+            "opis": "65–74"
+          },
+          {
+            "od": 75,
+            "pkt": 6,
+            "opis": "≥ 75"
+          }
+        ]
       }
     },
     "reguly": {
@@ -1287,6 +2294,396 @@
             "Brak reakcji",
             "Brak reakcji na głos i bodziec fizyczny"
           ]
+        ]
+      },
+      "saps2.reguly": {
+        "skala": "SAPS II",
+        "region": "EU",
+        "zrodlo": "Le Gall i wsp., JAMA 1993 (zał. C)",
+        "status": "zatwierdzone",
+        "choroby": {
+          "brak": 0,
+          "przerzuty": 9,
+          "hemato": 10,
+          "aids": 17
+        },
+        "przyjecie": {
+          "planowe": 0,
+          "internistyczne": 6,
+          "nieplanowe": 8
+        },
+        "wentylacja": [
+          "inwazyjna",
+          "CPAP",
+          "NIV",
+          "domowa"
+        ],
+        "wentylacjaOpis": "PaO2/FiO2 punktowany przy wentylacji inwazyjnej, CPAP, NIV i wentylacji domowej; HFNO i tlen bierny = 0 pkt (decyzja lekarza 7.12.2026)",
+        "ryzyko": {
+          "a": -7.7631,
+          "b": 0.0737,
+          "c": 0.9971
+        },
+        "etykieta": "Skala opracowana dla najgorszych wartości z pierwszych 24 h pobytu w OIT. W europejskich oddziałach SAPS II zawyża przewidywaną śmiertelność. Według polskich zasad skale mają charakter pomocniczy i nie są samodzielnym kryterium przyjęcia. Nie służy do decyzji u pojedynczego chorego."
+      },
+      "apache2.reguly": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985 (zał. H)",
+        "status": "zatwierdzone",
+        "fio2Prog": 0.5,
+        "przewlekle": {
+          "nieoperowany": 5,
+          "nagla": 5,
+          "planowa": 2
+        },
+        "gcsMaks": 15,
+        "etykieta": "Skala opracowana dla najgorszych wartości z pierwszych 24 h pobytu w OIT. Według polskich zasad skale mają charakter pomocniczy i nie są samodzielnym kryterium przyjęcia. Nie służy do decyzji u pojedynczego chorego. Przewidywana śmiertelność szpitalna z równania Knausa (1985) z wagą kategorii diagnostycznej – opracowana na chorych z USA, w innych populacjach może być niedokładna."
+      },
+      "apache2.smiertelnosc": {
+        "skala": "APACHE II",
+        "region": "USA",
+        "status": "zatwierdzone",
+        "zrodlo": "Knaus i wsp., Crit Care Med 1985;13:818–29 – równanie ryzyka zgonu w szpitalu i wagi kategorii diagnostycznych (wartości zgodne w dwóch niezależnych przedrukach tabeli); decyzja lekarza 7.12.2026",
+        "a": -3.517,
+        "b": 0.146,
+        "naglaOperacja": 0.603,
+        "opis": "ln(R/(1−R)) = −3,517 + 0,146 × APACHE II + 0,603 (po operacji w trybie nagłym) + waga kategorii diagnostycznej",
+        "uwaga": "Chorzy po operacji przyjęci do OIT z powodu sepsy lub po zatrzymaniu krążenia – wagi jak u nieoperowanych.",
+        "nieoperowani": [
+          [
+            "n_astma",
+            "Niewydolność oddechowa: astma / alergia",
+            -2.108
+          ],
+          [
+            "n_pochp",
+            "Niewydolność oddechowa: POChP",
+            -0.367
+          ],
+          [
+            "n_obrzek",
+            "Niewydolność oddechowa: niekardiogenny obrzęk płuc",
+            -0.251
+          ],
+          [
+            "n_zatrzOdd",
+            "Niewydolność oddechowa: stan po zatrzymaniu oddechu",
+            -0.168
+          ],
+          [
+            "n_aspiracja",
+            "Niewydolność oddechowa: aspiracja / zatrucie / substancje toksyczne",
+            -0.142
+          ],
+          [
+            "n_zator",
+            "Niewydolność oddechowa: zatorowość płucna",
+            -0.128
+          ],
+          [
+            "n_zakazenie",
+            "Niewydolność oddechowa: zakażenie",
+            0
+          ],
+          [
+            "n_nowotworOdd",
+            "Niewydolność oddechowa: nowotwór",
+            0.891
+          ],
+          [
+            "n_nadcisnienie",
+            "Niewydolność krążenia: nadciśnienie tętnicze",
+            -1.798
+          ],
+          [
+            "n_rytm",
+            "Niewydolność krążenia: zaburzenia rytmu",
+            -1.368
+          ],
+          [
+            "n_zastoinowa",
+            "Niewydolność krążenia: zastoinowa niewydolność serca",
+            -0.424
+          ],
+          [
+            "n_krwotoczny",
+            "Niewydolność krążenia: wstrząs krwotoczny / hipowolemia",
+            0.493
+          ],
+          [
+            "n_wiencowa",
+            "Niewydolność krążenia: choroba wieńcowa",
+            -0.191
+          ],
+          [
+            "n_sepsa",
+            "Niewydolność krążenia: sepsa",
+            0.113
+          ],
+          [
+            "n_nzk",
+            "Niewydolność krążenia: stan po zatrzymaniu krążenia",
+            0.393
+          ],
+          [
+            "n_kardiogenny",
+            "Niewydolność krążenia: wstrząs kardiogenny",
+            -0.259
+          ],
+          [
+            "n_rozwarstwienie",
+            "Niewydolność krążenia: rozwarstwienie tętniaka aorty piersiowej lub brzusznej",
+            0.731
+          ],
+          [
+            "n_urazWielo",
+            "Uraz: uraz wielonarządowy",
+            -1.228
+          ],
+          [
+            "n_urazGlowy",
+            "Uraz: uraz głowy",
+            -0.517
+          ],
+          [
+            "n_drgawki",
+            "Neurologiczne: napady drgawkowe",
+            -0.584
+          ],
+          [
+            "n_krwotokMozg",
+            "Neurologiczne: krwotok śródmózgowy / krwiak podtwardówkowy / krwotok podpajęczynówkowy",
+            0.723
+          ],
+          [
+            "n_przedawkowanie",
+            "Inne: przedawkowanie leków",
+            -3.353
+          ],
+          [
+            "n_kwasica",
+            "Inne: cukrzycowa kwasica ketonowa",
+            -1.507
+          ],
+          [
+            "n_krwawieniePP",
+            "Inne: krwawienie z przewodu pokarmowego",
+            0.334
+          ],
+          [
+            "n_ukMetab",
+            "Żadne z powyższych – układ: metaboliczny / nerki",
+            -0.885
+          ],
+          [
+            "n_ukOdd",
+            "Żadne z powyższych – układ: oddechowy",
+            -0.89
+          ],
+          [
+            "n_ukNerw",
+            "Żadne z powyższych – układ: nerwowy",
+            -0.759
+          ],
+          [
+            "n_ukKrazenie",
+            "Żadne z powyższych – układ: krążenia",
+            0.47
+          ],
+          [
+            "n_ukPokarm",
+            "Żadne z powyższych – układ: pokarmowy",
+            0.501
+          ]
+        ],
+        "operowani": [
+          [
+            "o_urazWielo",
+            "Uraz wielonarządowy",
+            -1.684
+          ],
+          [
+            "o_przewlKrazenie",
+            "Przyjęcie z powodu przewlekłej choroby układu krążenia",
+            -1.376
+          ],
+          [
+            "o_naczynia",
+            "Operacja naczyń obwodowych",
+            -1.315
+          ],
+          [
+            "o_zastawka",
+            "Operacja zastawki serca",
+            -1.261
+          ],
+          [
+            "o_kranioNowotwor",
+            "Kraniotomia z powodu nowotworu",
+            -1.245
+          ],
+          [
+            "o_nerkaNowotwor",
+            "Operacja nerki z powodu nowotworu",
+            -1.204
+          ],
+          [
+            "o_przeszczepNerki",
+            "Przeszczepienie nerki",
+            -1.042
+          ],
+          [
+            "o_urazGlowy",
+            "Uraz głowy",
+            -0.955
+          ],
+          [
+            "o_klatkaNowotwor",
+            "Operacja w klatce piersiowej z powodu nowotworu",
+            -0.802
+          ],
+          [
+            "o_kranioKrwotok",
+            "Kraniotomia z powodu krwotoku śródmózgowego / krwiaka podtwardówkowego / krwotoku podpajęczynówkowego",
+            -0.788
+          ],
+          [
+            "o_kregoslup",
+            "Laminektomia i inne operacje rdzenia kręgowego",
+            -0.699
+          ],
+          [
+            "o_krwotoczny",
+            "Wstrząs krwotoczny",
+            -0.682
+          ],
+          [
+            "o_krwawieniePP",
+            "Krwawienie z przewodu pokarmowego",
+            -0.617
+          ],
+          [
+            "o_ppNowotwor",
+            "Operacja przewodu pokarmowego z powodu nowotworu",
+            -0.248
+          ],
+          [
+            "o_oddechowa",
+            "Niewydolność oddechowa po operacji",
+            -0.14
+          ],
+          [
+            "o_perforacja",
+            "Perforacja lub niedrożność przewodu pokarmowego",
+            0.06
+          ],
+          [
+            "o_ukNerw",
+            "Żadne z powyższych – układ: nerwowy",
+            -1.15
+          ],
+          [
+            "o_ukKrazenie",
+            "Żadne z powyższych – układ: krążenia",
+            -0.797
+          ],
+          [
+            "o_ukOdd",
+            "Żadne z powyższych – układ: oddechowy",
+            -0.61
+          ],
+          [
+            "o_ukPokarm",
+            "Żadne z powyższych – układ: pokarmowy",
+            -0.613
+          ],
+          [
+            "o_ukMetab",
+            "Żadne z powyższych – układ: metaboliczny / nerki",
+            -0.196
+          ]
+        ]
+      },
+      "sofa1996.smiertelnosc": {
+        "skala": "SOFA (1996)",
+        "region": "EU",
+        "status": "zatwierdzone",
+        "zrodlo": "Ferreira i wsp., JAMA 2001;286:1754–8 – śmiertelność na OIT według początkowej punktacji SOFA (352 chorych, Belgia); decyzja lekarza 7.12.2026",
+        "przedzialy": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            6.4
+          ],
+          [
+            4,
+            20.2
+          ],
+          [
+            6,
+            21.5
+          ],
+          [
+            8,
+            33.3
+          ],
+          [
+            10,
+            50
+          ],
+          [
+            12,
+            95.2
+          ],
+          [
+            15,
+            95.2
+          ]
+        ],
+        "etykieta": "Śmiertelność na OIT według początkowej punktacji SOFA (pierwsze 24 h) z jednego badania (Ferreira 2001, 352 chorych). SOFA nie powstała do przewidywania śmiertelności – wartość orientacyjna, nie służy do decyzji u pojedynczego chorego."
+      },
+      "apache2.gradient": {
+        "skala": "APACHE II",
+        "region": "INT",
+        "zrodlo": "Równanie gazu pęcherzykowego (Patm 760 mmHg, RQ 0,8); zatwierdzone przez lekarza 7.12.2026",
+        "status": "zatwierdzone",
+        "patm": 760,
+        "ph2o": 47,
+        "rq": 0.8,
+        "opis": "A–aDO2 = FiO2 × (Patm − 47) − PaCO2 / 0,8 − PaO2; Patm = 760 mmHg"
+      },
+      "resus": {
+        "region": "EU",
+        "zrodlo": "ERC Guidelines 2025 Adult ALS (Soar i wsp., Resuscitation 2025;215:110769); algorytm ALS 2025; czasy zatwierdzone przez lekarza 7.12.2026",
+        "status": "zatwierdzone",
+        "cyklS": 120,
+        "ostrzezenieS": 15,
+        "adrenalinaOdMin": 3,
+        "adrenalinaDoMin": 5,
+        "wyladowaniaPrzedLekami": 3,
+        "metronom": 110,
+        "metronomZakres": [
+          100,
+          120
+        ],
+        "przypomnienia": {
+          "niedefibrylacyjny": "Rytm niedefibrylacyjny: adrenalina jak najszybciej.",
+          "defibrylacyjny": "Rytm do defibrylacji: adrenalina i amiodaron po 3. wyładowaniu.",
+          "adrenalina": "Adrenalina co 3–5 min."
+        },
+        "przyczyny": [
+          "Hipoksja",
+          "Hipowolemia",
+          "Hipo-/hiperkaliemia, -kalcemia, -magnezemia, hipoglikemia (metaboliczne)",
+          "Hipo-/hipertermia",
+          "Zakrzepica (wieńcowa/płucna)",
+          "Odma prężna",
+          "Toksyny",
+          "Tamponada serca"
         ]
       }
     },

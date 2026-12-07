@@ -1,6 +1,6 @@
 /* KonsultOIT – rdzeń: pamięć, szyfrowanie, PIN, nawigacja, komponenty pól. */
 'use strict';
-const WERSJA_APP = '1.0.0 (Etap 1)';
+const WERSJA_APP = '1.2.0';
 const S = window.Silnik;
 const H = 3600e3, MIN = 60e3, DOBA = 24 * H;
 let MER = null;                 // cały plik merytoryki (meta + tresc)
@@ -69,6 +69,12 @@ const Krypto = {
 const doZapisu = new Set(); let zapisTimer = null, pierwszaZmiana = null;
 function zapisz(k) {
   if (!k || k.id === 'narzedzia') return; k.zmieniono = Date.now(); doZapisu.add(k.id);
+  // Zmiany w konsultacji zakończonej, przekazanej albo z archiwum są odnotowywane w notatce.
+  const koniec = Math.max(k.zakonczono || 0, (k.przekazanie && k.przekazanie.t) || 0, k.archiwizowano || 0);
+  if (k.id === ui.kid && ui.ekran === 'krok' && (k.status !== 'otwarta' || k.archiwum) && Date.now() - koniec > 60e3) {
+    k.edycje = k.edycje || []; const ost = k.edycje[k.edycje.length - 1];
+    if (!ost || Date.now() - ost > 10 * MIN) k.edycje.push(Date.now());
+  }
   if (!pierwszaZmiana) pierwszaZmiana = Date.now();
   clearTimeout(zapisTimer); zapisTimer = setTimeout(zapiszTeraz, Date.now() - pierwszaZmiana > 600 ? 0 : 150);
 }
@@ -151,7 +157,12 @@ function daneSkal(k) {
     kreatyninaWyj: lab(k, 'wyn.kreatWyj', 'kreatynina'), kreatyninaWyjTs: val(k, 'wyn.kreatWyjData'),
     gcs: gcsSuma(k), gcsNieocenialny: val(k, 'neuro.v') === 'T', sedacja: val(k, 'neuro.sed') === 'tak', gcsPrzedSedacja: val(k, 'neuro.gcsPrzed'),
     wlewy: wlewyZDawka(k), diurezaMl: diu.ml, diurezaH: diu.h, diurezaMlKgH: diu.mlkgh,
-    k: jest(val(k, 'gaz.k')) ? val(k, 'gaz.k') : val(k, 'wyn.k'), ph: val(k, 'gaz.ph'), hco3: val(k, 'gaz.hco3')
+    k: jest(val(k, 'gaz.k')) ? val(k, 'gaz.k') : val(k, 'wyn.k'), ph: val(k, 'gaz.ph'), hco3: val(k, 'gaz.hco3'),
+    paco2: val(k, 'gaz.pco2'), sod: val(k, 'wyn.na'), ht: val(k, 'wyn.ht'), wbc: val(k, 'wyn.wbc'),
+    mocznikMmol: S.przelicz('mocznik_mgdl_na_mmol', lab(k, 'wyn.mocznik', 'mocznik')),
+    bilirubinaUmol: (pole(k, 'wyn.bili') && pole(k, 'wyn.bili').u === 'µmol/l') ? val(k, 'wyn.bili') : S.przelicz('bilirubina_mgdl_na_umol', lab(k, 'wyn.bili', 'bilirubina')),
+    arf: val(k, 'kalk.arf') == null ? null : val(k, 'kalk.arf') === 'tak', przewlekla: val(k, 'kalk.przewl'), typApache: val(k, 'kalk.typApache'),
+    chorobySaps: val(k, 'kalk.chorobySaps'), przyjecieSaps: val(k, 'kalk.przyjecieSaps')
   };
 }
 
@@ -196,15 +207,17 @@ async function kopiuj(tekst) {
   catch (e) { const t = h('textarea', { value: tekst, style: 'min-height:40vh' }); okno([ h('p', null, 'Zaznacz tekst i skopiuj ręcznie:'), t, h('button', { class: 'pelny', onclick: zamknijOkno }, 'Zamknij') ]); t.select(); }
 }
 async function udostepnij(tytul, tekst) {
-  if (navigator.share) { try { await navigator.share({ title: tytul, text: tekst }); } catch (e) { /* anulowane */ } }
-  else kopiuj(tekst);
+  potwierdz('Treść zawiera dane pacjenta (inicjały, numer historii choroby, ID). Wysyłaj ją wyłącznie służbową pocztą szpitala, zgodnie z zasadami inspektora ochrony danych. Kontynuować?', async () => {
+    if (navigator.share) { try { await navigator.share({ title: tytul, text: tekst }); } catch (e) { /* anulowane */ } }
+    else kopiuj(tekst);
+  }, { tak: 'Udostępnij' });
 }
 
 // ---------- Interfejs: pola formularza ----------
 const ZAKRESY = { // kontrola wiarygodności wpisu (literówki, przecinek), nie progi kliniczne
   'par.rr': [ 3, 80 ], 'par.spo2': [ 40, 100 ], 'par.sbp': [ 30, 300 ], 'par.dbp': [ 10, 200 ], 'par.map': [ 20, 220 ], 'par.hr': [ 15, 260 ], 'par.temp': [ 25, 44 ],
   'par.fio2': [ 21, 100 ], 'gaz.fio2': [ 21, 100 ], 'gaz.ph': [ 6.5, 8.0 ], 'gaz.pco2': [ 5, 200 ], 'gaz.po2': [ 10, 700 ], 'gaz.hco3': [ 1, 60 ], 'gaz.be': [ -40, 40 ], 'gaz.mlecz': [ 0, 40 ], 'gaz.k': [ 1, 10 ], 'gaz.glu': [ 5, 2000 ],
-  'pac.wiek': [ 16, 115 ], 'pac.masa': [ 25, 350 ], 'pac.wzrost': [ 100, 230 ], 'wyn.k': [ 1, 10 ], 'wyn.na': [ 90, 200 ], 'wyn.plytki': [ 1, 2000 ], 'crt.s': [ 0, 15 ]
+  'pac.wiek': [ 16, 115 ], 'wyn.ht': [ 5, 80 ], 'wyn.wbc': [ 0.05, 300 ], 'wyn.mocznik': [ 1, 500 ], 'pac.masa': [ 25, 350 ], 'pac.wzrost': [ 100, 230 ], 'wyn.k': [ 1, 10 ], 'wyn.na': [ 90, 200 ], 'wyn.plytki': [ 1, 2000 ], 'crt.s': [ 0, 15 ]
 };
 function sprawdzWiarygodnosc(key, v, popraw) {
   const z = ZAKRESY[key]; if (!z || !jest(v) || (v >= z[0] && v <= z[1])) return;
@@ -389,7 +402,7 @@ function resetPin() {
 async function zablokuj() { await zapiszTeraz(); KLUCZ = null; KONS = []; zamknijOkno(); ekranPin('otworz'); }
 function aktywnosc() { ostatniaAktywnosc = Date.now(); }
 function sprawdzBlokade() { if (KLUCZ && Date.now() - ostatniaAktywnosc > 2 * MIN && !blokadaWylaczona()) zablokuj(); }
-function blokadaWylaczona() { return false; /* Etap 3: fazy B0–B3 trybu urazowego */ }
+function blokadaWylaczona() { const k = aktualna(); return ui.ekran === 'resus' && !!(k && k.resus && !k.resus.koniec); /* Etap 3: także fazy B0–B3 */ }
 
 async function poOdblokowaniu() {
   aktywnosc();
@@ -426,8 +439,9 @@ function render(naGore) {
   let widok;
   try { widok = EKRANY[ui.tab](); } catch (e) { console.error(e); widok = h('div', { class: 'tresc' }, h('div', { class: 'pasek kr' }, 'Błąd ekranu: ' + e.message)); }
   const dol = [];
-  if (swCzeka && ui.ekran !== 'krok') dol.push(h('div', { class: 'tresc' }, h('div', { class: 'pasek inf' }, 'Dostępna nowa wersja aplikacji. ', h('button', { class: 'maly glowny', onclick: () => swCzeka.postMessage('aktualizuj') }, 'Zainstaluj'))));
-  app.replaceChildren(widok, ...dol, dolnyPasek());
+  if (swCzeka && ui.ekran !== 'krok' && ui.ekran !== 'resus') dol.push(h('div', { class: 'tresc' }, h('div', { class: 'pasek inf' }, 'Dostępna nowa wersja aplikacji. ', h('button', { class: 'maly glowny', onclick: () => swCzeka.postMessage('aktualizuj') }, 'Zainstaluj'))));
+  // W trakcie resuscytacji dolny pasek jest ukryty, żeby przypadkowe dotknięcie nie zamknęło ekranu z czasomierzami.
+  app.replaceChildren(widok, ...dol, ui.ekran === 'resus' ? h('div', { style: 'height:20px' }) : dolnyPasek());
   window.scrollTo(0, naGore ? 0 : y);
 }
 const EKRANY = {}; // uzupełniane w kroki.js i ekrany.js

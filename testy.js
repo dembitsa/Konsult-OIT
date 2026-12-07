@@ -167,6 +167,90 @@
   t('Kwasica ketonowa', 'flozyna, glukoza 150, ketony 4, pH 7,2 → podpowiedź postaci euglikemicznej', S => eq(S.kwasicaKetonowa({ glukoza: 150, ketony: 4, ph: 7.2, flozyna: true }).euglikemiczna, true));
   t('Kwasica ketonowa', 'ketony 2,9 → nie spełnia', S => eq(S.kwasicaKetonowa({ glukoza: 300, ketony: 2.9, ph: 7.1 }).spelnia, false));
 
+  // ---------- SAPS II (zał. C) ----------
+  seria('SAPS II', 'saps2.wiek', [ [39, 0], [40, 7], [59, 7], [60, 12], [69, 12], [70, 15], [74, 15], [75, 16], [79, 16], [80, 18] ]);
+  seria('SAPS II', 'saps2.hr', [ [39, 11], [40, 2], [69, 2], [70, 0], [119, 0], [120, 4], [159, 4], [160, 7] ]);
+  seria('SAPS II', 'saps2.sbp', [ [69, 13], [70, 5], [99, 5], [100, 0], [199, 0], [200, 2] ]);
+  seria('SAPS II', 'saps2.temp', [ [38.9, 0], [39, 3] ]);
+  seria('SAPS II', 'saps2.gcs', [ [15, 0], [14, 0], [13, 5], [11, 5], [10, 7], [9, 7], [8, 13], [6, 13], [5, 26], [3, 26] ]);
+  seria('SAPS II', 'saps2.pf', [ [99, 11], [100, 9], [199, 9], [200, 6] ]);
+  seria('SAPS II', 'saps2.mocznik', [ [9.9, 0], [10, 6], [29.9, 6], [30, 10] ]);
+  seria('SAPS II', 'saps2.diureza', [ [0.49, 11], [0.5, 4], [0.999, 4], [1.0, 0] ]);
+  seria('SAPS II', 'saps2.sod', [ [124, 5], [125, 0], [144, 0], [145, 1] ]);
+  seria('SAPS II', 'saps2.potas', [ [2.9, 3], [3.0, 0], [4.9, 0], [5.0, 3] ]);
+  seria('SAPS II', 'saps2.hco3', [ [14, 6], [15, 3], [19, 3], [20, 0] ]);
+  seria('SAPS II', 'saps2.bilirubina', [ [68.3, 0], [68.4, 4], [102.5, 4], [102.6, 9] ]);
+  seria('SAPS II', 'saps2.wbc', [ [0.9, 12], [1.0, 0], [19.9, 0], [20, 3] ]);
+  seria('Reguła R1 (luki)', 'saps2.sod', [ [144.5, 0] ]);
+  seria('Reguła R1 (luki)', 'saps2.potas', [ [4.95, 0] ]);
+  seria('Reguła R1 (luki)', 'saps2.hco3', [ [19.5, 3] ]);
+  const sapsPrzyp = { wiek: 71, hr: 124, sbp: 88, temp: 38.6, gcs: 13, wsparcie: 'maska', mocznikMmol: 15, diurezaMl: 600, diurezaH: 24, sod: 138, k: 5.2, hco3: 15.2, bilirubinaUmol: 23.94, wbc: 18.2, chorobySaps: 'brak', przyjecieSaps: 'nieplanowe' };
+  t('SAPS II', 'pełny przypadek: suma 53 pkt', S => eq(S.saps2(sapsPrzyp).suma, 53));
+  t('SAPS II', 'przewidywana śmiertelność przy 53 pkt = 53,0%', S => blisko(S.saps2(sapsPrzyp).ryzyko, 0.530068, 0.00001));
+  t('SAPS II', 'bez wentylacji/CPAP PaO2/FiO2 = 0 pkt', S => eq(S.saps2(sapsPrzyp).uklady.pf.pkt, 0));
+  t('SAPS II', 'wentylacja inwazyjna, PaO2/FiO2 150 → 9 pkt', S => eq(S.saps2(Object.assign({}, sapsPrzyp, { wsparcie: 'inwazyjna', probka: 'tetnicza', pao2: 75, fio2: 0.5 })).uklady.pf.pkt, 9));
+  t('SAPS II', 'zbiórka 12 h → diureza dobowa nieoceniona, bez ryzyka', S => { const r = S.saps2(Object.assign({}, sapsPrzyp, { diurezaH: 12 })); eq(r.uklady.diureza.pkt, null); eq(r.ryzyko, undefined); });
+  t('SAPS II', 'AIDS = 17 pkt, przyjęcie planowe chirurgiczne = 0', S => { const r = S.saps2(Object.assign({}, sapsPrzyp, { chorobySaps: 'aids', przyjecieSaps: 'planowe' })); eq(r.uklady.choroby.pkt, 17); eq(r.uklady.przyjecie.pkt, 0); });
+
+  // ---------- APACHE II (zał. H) ----------
+  seria('APACHE II', 'apache2.temp', [ [41, 4], [40.9, 3], [39, 3], [38.9, 1], [38.5, 1], [38.4, 0], [36, 0], [35.9, 1], [34, 1], [33.9, 2], [32, 2], [31.9, 3], [30, 3], [29.9, 4] ]);
+  seria('APACHE II', 'apache2.map', [ [160, 4], [159, 3], [130, 3], [129, 2], [110, 2], [109, 0], [70, 0], [69, 2], [50, 2], [49, 4] ]);
+  seria('APACHE II', 'apache2.hr', [ [180, 4], [179, 3], [140, 3], [139, 2], [110, 2], [109, 0], [70, 0], [69, 2], [55, 2], [54, 3], [40, 3], [39, 4] ]);
+  seria('APACHE II', 'apache2.rr', [ [50, 4], [49, 3], [35, 3], [34, 1], [25, 1], [24, 0], [12, 0], [11, 1], [10, 1], [9, 2], [6, 2], [5, 4] ]);
+  seria('APACHE II', 'apache2.aado2', [ [500, 4], [499, 3], [350, 3], [349, 2], [200, 2], [199, 0] ]);
+  seria('APACHE II', 'apache2.pao2', [ [71, 0], [70, 1], [61, 1], [60, 3], [55, 3], [54, 4] ]);
+  seria('APACHE II', 'apache2.ph', [ [7.70, 4], [7.69, 3], [7.60, 3], [7.59, 1], [7.50, 1], [7.49, 0], [7.33, 0], [7.32, 2], [7.25, 2], [7.24, 3], [7.15, 3], [7.14, 4] ]);
+  seria('APACHE II', 'apache2.sod', [ [180, 4], [179, 3], [160, 3], [159, 2], [155, 2], [154, 1], [150, 1], [149, 0], [130, 0], [129, 2], [120, 2], [119, 3], [111, 3], [110, 4] ]);
+  seria('APACHE II', 'apache2.potas', [ [7.0, 4], [6.9, 3], [6.0, 3], [5.9, 1], [5.5, 1], [5.4, 0], [3.5, 0], [3.4, 1], [3.0, 1], [2.9, 2], [2.5, 2], [2.4, 4] ]);
+  seria('APACHE II', 'apache2.kreatynina', [ [3.5, 4], [3.4, 3], [2.0, 3], [1.9, 2], [1.5, 2], [1.4, 0], [0.6, 0], [0.5, 2] ]);
+  seria('APACHE II', 'apache2.ht', [ [60, 4], [59.9, 2], [50, 2], [49.9, 1], [46, 1], [45.9, 0], [30, 0], [29.9, 2], [20, 2], [19.9, 4] ]);
+  seria('APACHE II', 'apache2.wbc', [ [40, 4], [39.9, 2], [20, 2], [19.9, 1], [15, 1], [14.9, 0], [3, 0], [2.9, 2], [1, 2], [0.9, 4] ]);
+  seria('APACHE II', 'apache2.wiek', [ [44, 0], [45, 2], [54, 2], [55, 3], [64, 3], [65, 5], [74, 5], [75, 6] ]);
+  seria('Reguła R1 (luki)', 'apache2.temp', [ [38.95, 1], [38.45, 0], [35.95, 1], [33.95, 2], [31.95, 3], [29.95, 4], [40.95, 3] ]);
+  seria('Reguła R1 (luki)', 'apache2.map', [ [69.5, 2], [49.5, 4], [109.5, 0], [129.5, 2], [159.5, 3] ]);
+  seria('Reguła R1 (luki)', 'apache2.ph', [ [7.325, 2], [7.245, 3], [7.495, 0] ]);
+  seria('Reguła R1 (luki)', 'apache2.pao2', [ [60.5, 3] ]);
+  seria('Reguła R1 (luki)', 'apache2.potas', [ [2.95, 2], [5.45, 0] ]);
+  const apPrzyp = { temp: 38.6, map: 62, hr: 124, rr: 26, probka: 'tetnicza', fio2: 0.4, pao2: 68, paco2: 31, ph: 7.29, sod: 138, k: 5.2, kreatynina: 2.1, arf: true, ht: 33, wbc: 18.2, gcs: 13, wiek: 71, przewlekla: 'nie' };
+  t('APACHE II', 'pełny przypadek (FiO2 0,4, ostra niewydolność nerek): suma 23 pkt', S => eq(S.apache2(apPrzyp).suma, 23));
+  t('APACHE II', 'kreatynina 2,1 bez ostrej niewydolności nerek → 3 pkt', S => eq(S.apache2(Object.assign({}, apPrzyp, { arf: false })).uklady.kreatynina.pkt, 3));
+  t('APACHE II', 'GCS 13 → 15 − 13 = 2 pkt', S => eq(S.apache2(apPrzyp).uklady.gcs.pkt, 2));
+  t('APACHE II', 'choroba przewlekła, operacja planowa → 2 pkt; bez operacji → 5', S => { eq(S.apache2(Object.assign({}, apPrzyp, { przewlekla: 'tak', typApache: 'planowa' })).uklady.przewlekle.pkt, 2); eq(S.apache2(Object.assign({}, apPrzyp, { przewlekla: 'tak', typApache: 'nieoperowany' })).uklady.przewlekle.pkt, 5); });
+  t('APACHE II', 'gradient A–a: FiO2 0,6, PaCO2 31, PaO2 68 → 0,6 × 713 − 31/0,8 − 68 = 321,05 mmHg', S => blisko(S.gradientAa(0.6, 31, 68).wartosc, 321.05, 1e-9));
+  t('APACHE II', 'FiO2 ≥ 0,5: oksygenacja z gradientu A–a 321 → 2 pkt', S => { const o = S.apache2(Object.assign({}, apPrzyp, { fio2: 0.6 })).uklady.oksygenacja; eq(o.rodzaj, 'A–aDO2'); eq(o.pkt, 2); });
+  t('APACHE II', 'FiO2 ≥ 0,5 bez PaCO2 → brak danych', S => eq(S.apache2(Object.assign({}, apPrzyp, { fio2: 0.6, paco2: null })).uklady.oksygenacja.pkt, null));
+  t('APACHE II – śmiertelność', '19 pkt, bez operacji, niewydolność oddechowa z zakażenia (waga 0) → 32,2% (przykład ClinCalc)', S => blisko(S.apache2Ryzyko(19, 'nieoperowany', 'n_zakazenie'), 0.3224, 0.0005));
+  t('APACHE II – śmiertelność', '25 pkt, bez operacji, nowotwór (0,891) → 73,6% (przykład ClinCalc)', S => blisko(S.apache2Ryzyko(25, 'nieoperowany', 'n_nowotworOdd'), 0.736, 0.0005));
+  t('APACHE II – śmiertelność', '20 pkt, operacja w trybie nagłym (+0,603), perforacja (0,060) → logit 0,066', S => blisko(S.apache2Ryzyko(20, 'nagla', 'o_perforacja'), Math.exp(0.066) / (1 + Math.exp(0.066)), 1e-9));
+  t('APACHE II – śmiertelność', 'po operacji planowej z powodu sepsy → waga nieoperowanych 0,113', S => blisko(S.apache2Ryzyko(20, 'planowa', 'n_sepsa'), Math.exp(-3.517 + 2.92 + 0.113) / (1 + Math.exp(-3.517 + 2.92 + 0.113)), 1e-9));
+  t('APACHE II – śmiertelność', 'kategoria spoza listy dla danego typu → brak wyniku', S => eq(S.apache2Ryzyko(20, 'nieoperowany', 'o_perforacja'), null));
+  t('APACHE II – śmiertelność', 'bez kategorii diagnostycznej → brak wyniku', S => eq(S.apache2Ryzyko(20, 'nieoperowany', null), null));
+  t('SOFA – śmiertelność', 'Ferreira 2001: 0 → 0%, 3 → 6,4%, 9 → 33,3%, 11 → 50%, 12 → 95,2%, 24 → 95,2%', S => {
+    eq(S.sofaSmiertelnosc(0).procent, 0); eq(S.sofaSmiertelnosc(3).procent, 6.4); eq(S.sofaSmiertelnosc(9).procent, 33.3); eq(S.sofaSmiertelnosc(11).procent, 50); eq(S.sofaSmiertelnosc(12).procent, 95.2); eq(S.sofaSmiertelnosc(24).procent, 95.2); });
+  t('APACHE II', 'pH z krwi żylnej → brak danych', S => eq(S.apache2(Object.assign({}, apPrzyp, { probka: 'zylna' })).uklady.ph.pkt, null));
+
+  // ---------- Kod kreskowy ----------
+  const KOD = {"123456": "2112321122321311233311211321312331112", "ABC-12": "2112141113231311231313211221321232212232112311132331112", "J.K.": "2112141121331222311123311222312311312331112", "00": "2112322122222222212331112", "KonsultOIT": "2112141123311341112411121142121242112211141241121331212313112133112122222331112"};
+  Object.entries(KOD).forEach(([s, w]) => t('Kod kreskowy', 'Code 128 „' + s + '” zgodny z biblioteką wzorcową', S => eq(S.code128(s).szerokosci, w)));
+  // Odczyt (skaner): kody z biblioteki wzorcowej (reportlab), także ze zmianą zestawu znaków w środku kodu.
+  const KODDEK = {"HC/2026": "2112142311131313211132221131412212313212214211122331112", "2026/000123": "2112322212313212211141311132221131412122222221223121312141212331112", "900000123": "2112322141212122222122221122321141312211321113232331112", "ID-00042": "2112142313111123131221321231221131412122221121331341112331112", "Ab1234567890xY": "2112141113231214211131411122321311233311212411122141211141314212113121133113212331112", "A": "2112141113231311232331112", "12345678901": "2112321122321311233311212411122141211141311232211142122331112"};
+  Object.entries(KODDEK).forEach(([s, w]) => t('Skaner kodu', 'odczyt kodu wzorcowego „' + s + '”', S => eq(S.dekodujSzerokosci(w), s)));
+  [ 'J.K.', '2026/000123', '900000123', 'HC-77/b', '00' ].forEach(s => t('Skaner kodu', 'zakoduj i odczytaj „' + s + '”', S => eq(S.dekodujSzerokosci(S.code128(s).szerokosci), s)));
+  t('Skaner kodu', 'błędna cyfra kontrolna → brak odczytu', S => { const w = S.code128('123456').szerokosci; const zly = w.slice(0, 11) + w.slice(17, 23) + w.slice(11, 17) + w.slice(23); eq(S.dekodujSzerokosci(zly), null); });
+  const liniaObrazu = (szer, modul, odwr, ziarno) => { // symulacja linii z aparatu: rozmycie, szum, nierówne oświetlenie
+    let x = ziarno; const los = () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
+    const el = []; let pos = 14 * modul; String(szer).split('').forEach((c, i) => { el.push([ pos, pos + Number(c) * modul, i % 2 === 0 ]); pos += Number(c) * modul; });
+    const n = Math.ceil(pos + 14 * modul); const surowe = [];
+    for (let i = 0; i < n; i++) { let ciem = 0; el.forEach(([a, b, bar]) => { if (bar) ciem += Math.max(0, Math.min(i + 1, b) - Math.max(i, a)); }); surowe.push(225 - 190 * ciem); }
+    const lum = surowe.map((v, i) => { const s = (surowe[i - 1] ?? v) + 2 * v + (surowe[i + 1] ?? v); return s / 4 * (0.75 + 0.35 * i / n) + (los() - 0.5) * 30; });
+    return odwr ? lum.reverse() : lum;
+  };
+  t('Skaner kodu', 'linia z aparatu: moduł 2,7 px, rozmycie, szum, nierówne światło → „2026/000123”', S => eq(S.czytajLinie(liniaObrazu(S.code128('2026/000123').szerokosci, 2.7, false, 7)), '2026/000123'));
+  t('Skaner kodu', 'kod do góry nogami (odwrócona linia) → „X.Y.”', S => eq(S.czytajLinie(liniaObrazu(S.code128('X.Y.').szerokosci, 3.4, true, 11)), 'X.Y.'));
+  t('Skaner kodu', 'linia bez kodu → brak odczytu', S => eq(S.czytajLinie(Array.from({ length: 400 }, (_, i) => 128 + 60 * Math.sin(i / 7))), null));
+  t('Skaner kodu', 'PESEL rozpoznany (11 cyfr z poprawną cyfrą kontrolną) – nie jest wpisywany', S => { eq(S.wygladaNaPesel('44051401359'), true); eq(S.wygladaNaPesel('44051401358'), false); eq(S.wygladaNaPesel('900000123'), false); });
+  t('Kod kreskowy', 'znak spoza ASCII (ą) → brak kodu, bez błędu', S => eq(S.code128('Ząb'), null));
+
   // ---------- Integralność ----------
   t('Integralność merytoryki', 'każda tabela, reguła i karta ma region, źródło i status', S => eq(S.sprawdzStruktura().join(', '), ''));
   t('Integralność merytoryki', 'wpisy „do weryfikacji” nie liczą się (SOFA 1996, HFNO)', S => eq(S.sofa1996oddech({ probka: 'tetnicza', pao2: 60, fio2: 0.5, wsparcie: 'CPAP' }).weryfikacja != null, true));

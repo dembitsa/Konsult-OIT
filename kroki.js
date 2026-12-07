@@ -15,7 +15,7 @@ const maV = (k, key) => jest(val(k, key));
 function zaburzeniaSwiadomosci(k) { const a = val(k, 'par.acvpu'); const g = gcsSuma(k); return (a && a !== 'A') || (g != null && g < 15); }
 function krokiA(k) {
   const piatka = zaburzeniaSwiadomosci(k) ? [ 'glu', 'gaz', 'diu', 'neuro', 'crt' ] : [ 'gaz', 'glu', 'diu', 'neuro', 'crt' ];
-  return [ 'k0', 'wez', 'chory', 'odd', 'krz', ...piatka, 'A', 'B', 'C', 'D', 'E', 'wyw', 'wyn', 'skale', 'kwal', 'zakres', 'dec', 'zw', 'bramka', 'notatka' ].map(id => KROKI[id]);
+  return [ 'k0', 'chory', 'wez', 'odd', 'krz', ...piatka, 'A', 'B', 'C', 'D', 'E', 'wyw', 'wyn', 'skale', 'kwal', 'zakres', 'dec', 'zw', 'bramka', 'notatka' ].map(id => KROKI[id]);
 }
 
 const KROKI = {};
@@ -33,7 +33,7 @@ krok('k0', 'Pierwsze 60 sekund', k => {
       fWybor(k, 'k0.drogi', 'Niedrożność dróg oddechowych', tak_nie),
       h('p', { class: 'male' }, 'Progi alarmowe (Ustawienia): SpO2 < ' + prog('spo2Ponizej') + '%, MAP < ' + prog('mapPonizej') + ' mmHg, GCS ≤ ' + prog('gcsDo') + '. Sprawdzane automatycznie przy wpisie.'),
       al.length ? h('div', { class: 'pasek kr' }, '!! Przekroczone progi: ' + al.join(', ')) : null),
-    h('button', { class: 'pelny alarm', onclick: () => otworzResus(k) }, k.resus ? 'Tryb resuscytacji (trwa od ' + godz(k.resus.start) + ')' : 'Tryb resuscytacji'),
+    h('button', { class: 'pelny alarm', onclick: () => otworzResus(k) }, k.resus && !k.resus.koniec ? 'Tryb resuscytacji (trwa od ' + godz(k.resus.start) + ')' : k.resus ? 'Nowa resuscytacja' : 'Tryb resuscytacji'),
     k.resus && k.resus.rosc ? h('div', { style: 'margin-top:10px' }, kartaInfo('poROSC')) : null
   ];
 }, k => [ zamk('NZK tak/nie', maV(k, 'k0.nzk')), zamk('niedrożność dróg oddechowych tak/nie', maV(k, 'k0.drogi')) ]);
@@ -52,10 +52,18 @@ krok('wez', 'Wezwanie', k => [
     fTekst(k, 'wez.powodOpis', 'Opis powodu', { ph: 'Krótko, własnymi słowami' }))
 ], k => [ zamk('oddział', maV(k, 'wez.oddzial')), zamk('godzina wezwania', maV(k, 'wez.godz')), zamk('powód wezwania', maV(k, 'wez.powod')) ]);
 
-krok('chory', 'Chory', k => {
+krok('chory', 'Chory – identyfikacja', k => {
   const m = masaN(k), b = S.bmi(val(k, 'pac.masa'), val(k, 'pac.wzrost'));
-  return [ h('div', { class: 'karta' },
-    h('p', { class: 'male' }, 'Bez danych identyfikujących. Wszystkie pola obowiązkowe.'),
+  const ini = h('input', { value: val(k, 'pac.ini') || '', placeholder: 'np. J.K.', autocapitalize: 'characters', maxlength: 8 });
+  ini.addEventListener('input', () => { const v = ini.value.toUpperCase(); if (v.trim()) ustaw(k, 'pac.ini', v.trim()); else { delete k.d['pac.ini']; zapisz(k); } });
+  return [ h('div', { class: 'karta' }, h('h2', null, 'Identyfikacja'),
+      h('div', { class: 'pole' }, h('div', { class: 'etyk' }, 'Inicjały'), ini),
+      fTekst(k, 'pac.hc', 'Numer historii choroby', { wiele: false }),
+      fTekst(k, 'pac.id', 'Wewnętrzny numer ID', { wiele: false }),
+      h('div', { class: 'wiersz' }, h('button', { class: 'pelny', onclick: () => skanujKod(k) }, '📷 Skanuj kod z opaski'), h('button', { class: 'pelny', onclick: () => pokazKod(k) }, '▮▯▮ Pokaż kod')),
+      h('p', { class: 'male' }, 'Dane identyfikujące są zaszyfrowane w telefonie. Trafiają do notatki i raportu z dyżuru.')),
+    h('div', { class: 'karta' }, h('h2', null, 'Chory'),
+    h('p', { class: 'male' }, 'Wszystkie pola obowiązkowe.'),
     fLiczba(k, 'pac.wiek', 'Wiek', 'lat', { calk: true }),
     fWybor(k, 'pac.plec', 'Płeć', [ [ 'M', 'Mężczyzna' ], [ 'K', 'Kobieta' ] ]),
     fLiczba(k, 'pac.masa', 'Masa ciała', 'kg'),
@@ -63,7 +71,8 @@ krok('chory', 'Chory', k => {
     liveBox(() => { const mm = masaN(k), bb = S.bmi(val(k, 'pac.masa'), val(k, 'pac.wzrost'));
       return h('div', { class: 'pasek inf' }, 'Masa należna: ', h('b', null, mm ? fmt(mm, 1) + ' kg' : '– (wzrost i płeć)'), ' · BMI: ', bb ? fmt(bb, 1) : '–',
         h('div', { class: 'male' }, 'Do przeliczeń na kg (ml/kg/h, mcg/kg/min) aplikacja używa masy należnej.')); })) ];
-}, k => [ zamk('wiek', maV(k, 'pac.wiek')), zamk('płeć', maV(k, 'pac.plec')), zamk('masa ciała', maV(k, 'pac.masa')), zamk('wzrost', maV(k, 'pac.wzrost')) ]);
+}, k => [ zamk('inicjały', maV(k, 'pac.ini')), zamk('numer historii choroby', maV(k, 'pac.hc')), zamk('wewnętrzny numer ID', maV(k, 'pac.id')),
+  zamk('wiek', maV(k, 'pac.wiek')), zamk('płeć', maV(k, 'pac.plec')), zamk('masa ciała', maV(k, 'pac.masa')), zamk('wzrost', maV(k, 'pac.wzrost')) ]);
 
 krok('odd', 'Parametry: oddech', k => {
   const tryb = val(k, 'par.tlenTryb');
@@ -323,7 +332,7 @@ krok('wyn', 'Wyniki', k => {
     h('div', { class: 'karta' }, h('h2', null, 'Pozostałe'),
       fLiczba(k, 'wyn.bili', 'Bilirubina', null, { jednostki: [ 'mg/dl', 'µmol/l' ], bezPM: true }),
       h('div', { class: 'wiersz2' }, fLiczba(k, 'wyn.plytki', 'Płytki', '×10³/µl', { bezPM: true }), fLiczba(k, 'wyn.wbc', 'Leukocyty', '×10³/µl', { bezPM: true }),
-        fLiczba(k, 'wyn.hb', 'Hemoglobina', 'g/dl', { bezPM: true }), fLiczba(k, 'wyn.na', 'Sód', 'mmol/l', { bezPM: true }), fLiczba(k, 'wyn.k', 'Potas (gdy brak w gazometrii)', 'mmol/l', { bezPM: true })),
+        fLiczba(k, 'wyn.hb', 'Hemoglobina', 'g/dl', { bezPM: true }), fLiczba(k, 'wyn.ht', 'Hematokryt', '%', { bezPM: true }), fLiczba(k, 'wyn.na', 'Sód', 'mmol/l', { bezPM: true }), fLiczba(k, 'wyn.k', 'Potas (gdy brak w gazometrii)', 'mmol/l', { bezPM: true })),
       fTekst(k, 'wyn.obraz', 'Badania obrazowe, EKG, inne (opis)')),
     h('p', { class: 'male' }, 'Każdy wynik ma godzinę pobrania – dotknij „godz.”, żeby ją zmienić. Wklejanie tekstu z wynikami w Etapie 2.') ];
 });
@@ -345,20 +354,10 @@ function panelSofa(k, ktora) {
     h('div', { class: 'male' }, 'Kompletność ' + r.kompletnosc + (r.uwagaBraki ? ' · ' + r.uwagaBraki : '')),
     h('ul', { class: 'lista' }, Object.entries(r.uklady).map(([u, v]) => h('li', null, h('div', { class: 'skala' }, h('span', null, nazwy[u]),
       h('b', { class: v.pkt == null ? 'szary' : '' }, v.pkt == null ? (v.weryfikacja ? 'czeka na weryfikację' : '–') : v.pkt + ' pkt')),
-      h('div', { class: 'male' }, [ v.wsk != null ? v.rodzaj + ' ' + fmt(v.wsk, 0) + (v.szacunek ? ' (szacunek FiO2)' : '') : null, v.info, v.brak ? 'brak: ' + v.brak : null, v.weryfikacja, v.luka ? 'wartość w luce tabeli – reguła R1' : null ].filter(Boolean).join(' · '))))),
+      h('div', { class: 'male' }, [ v.wsk != null ? v.rodzaj + ' ' + fmt(v.wsk, 0) + (v.szacunek ? ' (szacunek FiO2)' : '') : null, v.info, v.brak ? (v.brak === (NAZWY_SKLADOWYCH[u] || u) ? 'brak danych' : 'brak: ' + v.brak) : null, v.weryfikacja, v.luka ? 'wartość w luce tabeli – reguła R1' : null ].filter(Boolean).join(' · '))))),
     h('div', { class: 'male' }, ktora === 2 ? 'Źródło: Ranzani i wsp., JAMA 2025. Bez przewidywanej śmiertelności (walidacja tylko w OIT).' : 'Źródło: SOFA 1996 (zał. B). Dawki katecholamin jako zasada (decyzja lekarza).'));
 }
-krok('skale', 'Skale', k => {
-  const d = daneSkal(k); const kd = S.kdigo(d); const e = S.egfr(d.kreatynina, d.wiek, d.plec);
-  return [ liveBox(() => panelNews2(k)), panelSofa(k, 2), panelSofa(k, 1),
-    h('div', { class: 'karta' }, h('h2', null, 'Nerki'), panelNerki(k)),
-    h('div', { class: 'karta' }, h('h2', null, 'Dane dodatkowe do SOFA'),
-      fWybor(k, 'sofa.rrt', 'Leczenie nerkozastępcze', [ [ 'nie', 'Nie' ], [ 'tak', 'Tak' ], [ 'przewlekla', 'Przewlekła dializoterapia' ] ]),
-      fWybor(k, 'sofa.ecmo', 'ECMO', tak_nie), fWybor(k, 'sofa.mech', 'Mechaniczne wspomaganie krążenia', tak_nie),
-      fWybor(k, 'sofa.wspWykl', 'Zaawansowane wsparcie oddechowe niedostępne lub wykluczone przez ograniczenie terapii', tak_nie),
-      fWybor(k, 'sofa.lekiWykl', 'Leki wazoaktywne niedostępne lub wykluczone przez ograniczenie terapii', tak_nie)),
-    h('p', { class: 'male' }, 'SAPS II i APACHE II w Etapie 2 (w Narzędziach, z etykietą ograniczeń).') ];
-});
+krok('skale', 'Skale – kalkulator OIT', k => kalkulatorOIT(k, true));
 
 krok('kwal', 'Karta kwalifikacji do OIT', k => {
   const d = daneSkal(k); const n2 = S.news2(d), s2 = S.sofa2(d);
@@ -489,18 +488,24 @@ function liniaSkal(k) {
   const d = daneSkal(k); const n2 = S.news2(d), s2 = S.sofa2(d), s1 = S.sofa1996(d), kd = S.kdigo(d), e = S.egfr(d.kreatynina, d.wiek, d.plec);
   return [ 'NEWS2: ' + n2.suma + ' pkt (' + n2.kompletnosc + ')' + (n2.reakcja ? ' – ' + n2.reakcja : ''),
     'SOFA-2: ' + s2.suma + ' pkt (' + s2.kompletnosc + (s2.brak.length ? '; brak: ' + s2.brak.join(', ') : '') + ')' + (s2.uwagaBraki ? ' – ' + s2.uwagaBraki : ''),
-    'SOFA (1996): ' + s1.suma + ' pkt (' + s1.kompletnosc + (s1.weryfikacja.length ? '; czeka na weryfikację: ' + s1.weryfikacja.join(', ') : '') + ')',
+    'SOFA (1996): ' + s1.suma + ' pkt (' + s1.kompletnosc + (s1.weryfikacja.length ? '; czeka na weryfikację: ' + s1.weryfikacja.join(', ') : '') + (() => { const x = pokazRyzyko(k) ? smiertelnosc(k, 'SOFA (1996)', s1) : null; return x && x.wartosc ? '; śmiertelność na OIT wg Ferreira 2001 ' + x.wartosc + ', orientacyjnie' : ''; })() + ')',
     'KDIGO: ' + (kd.stopien == null ? 'brak danych' : 'stopień ' + kd.stopien + (kd.podstawy.length ? ' (' + kd.podstawy.join('; ') + ')' : '')),
-    'eGFR (CKD-EPI 2009): ' + (e == null ? '–' : fmt(e, 0) + ' ml/min/1,73 m² – ' + MER.tresc.reguly.egfr.ostrzezenie) ];
+    'eGFR (CKD-EPI 2009): ' + (e == null ? '–' : fmt(e, 0) + ' ml/min/1,73 m² – ' + MER.tresc.reguly.egfr.ostrzezenie),
+    ...(() => { const a2 = S.apache2(d), sp = S.saps2(d); const out = [];
+      const sm = (n, r) => { const x = pokazRyzyko(k) ? smiertelnosc(k, n, r) : null; return x && x.wartosc ? '; przewidywana śmiertelność ' + x.opis + ' ' + x.wartosc : ''; };
+      if (a2.policzone) out.push('APACHE II: ' + a2.suma + ' pkt (' + a2.policzone + '/14 składowych' + sm('APACHE II', a2) + '; wartości z oddziału – wynik orientacyjny, nie służy do decyzji u pojedynczego chorego)');
+      if (sp.policzone) out.push('SAPS II: ' + sp.suma + ' pkt (' + sp.policzone + '/15 składowych' + sm('SAPS II', sp) + '; wartości z oddziału – wynik orientacyjny, nie służy do decyzji u pojedynczego chorego)');
+      return out; })() ];
 }
 function notatkaPelna(k) {
   const L = []; const d = daneSkal(k);
   const tryb = TRYBY_TLENU.find(t => t[0] === d.wsparcie);
   L.push('KONSULTACJA ANESTEZJOLOGICZNA (AiIT) – ' + data(k.utworzono) + ', godz. ' + godz(k.utworzono) + (k.demo ? ' [DEMO – dane fikcyjne]' : ''));
-  L.push(etykOdd(k) + ', sala/łóżko ' + (val(k, 'wez.sala') || '–') + '. Chory: ' + etykChory(k) + ', masa ciała ' + fmt(val(k, 'pac.masa')) + ' kg, wzrost ' + fmt(val(k, 'pac.wzrost')) + ' cm (masa należna ' + fmt(masaN(k), 1) + ' kg).');
+  L.push('Chory: ' + (val(k, 'pac.ini') || 'inicjały –') + ', nr historii choroby: ' + (val(k, 'pac.hc') || '–') + ', ID: ' + (val(k, 'pac.id') || '–') + '.');
+  L.push(etykOdd(k) + ', sala/łóżko ' + (val(k, 'wez.sala') || '–') + '. ' + etykChory(k) + ', masa ciała ' + fmt(val(k, 'pac.masa')) + ' kg, wzrost ' + fmt(val(k, 'pac.wzrost')) + ' cm (masa należna ' + fmt(masaN(k), 1) + ' kg).');
   L.push('Wezwanie: godz. ' + godz(val(k, 'wez.godz')) + ', wzywający: ' + (val(k, 'wez.kto') || '–') + '.');
   L.push('', 'POWÓD KONSULTACJI: ' + [ (val(k, 'wez.powod') || []).join(', '), val(k, 'wez.powodOpis') ].filter(Boolean).join('. '));
-  if (k.resus) L.push('Resuscytacja od godz. ' + godz(k.resus.start) + ': ' + (k.resus.stemple || []).map(s => godz(s.t) + ' ' + s.co).join('; ') + (k.resus.rosc ? '; ROSC ' + godz(k.resus.rosc) : ''));
+  [ ...(k.resusPoprzednie || []), ...(k.resus ? [ k.resus ] : []) ].forEach(r => L.push('Resuscytacja od godz. ' + godz(r.start) + ' (' + (r.koniec ? 'czas trwania ' + mmss(r.koniec - r.start) : 'trwa') + ', adrenalina ×' + (r.adrN || 0) + ', wyładowania ×' + (r.wyl || 0) + '): ' + (r.stemple || []).map(s => godz(s.t) + ' ' + s.co).join('; ') + '.'));
   L.push('', 'WYWIAD:', '- Rozpoznanie główne: ' + (val(k, 'wyw.rozp') || 'brak wpisu'), '- Zmiany w ostatnich 24–72 h: ' + (val(k, 'wyw.zmiany') || 'brak wpisu'));
   const leki = (val(k, 'wyw.leki') || []);
   L.push('- Leki krytyczne: ' + (leki.length ? leki.map(l => l === 'Żadne z listy' ? 'żadne z listy' : l + (val(k, 'wyw.lek.' + l) ? ' (' + val(k, 'wyw.lek.' + l) + ')' : '')).join('; ') : 'brak wpisu'));
@@ -517,7 +522,7 @@ function notatkaPelna(k) {
   const bw = bilans(k, 'wczoraj'), bd = bilans(k, 'dzis');
   if (bw || bd) L.push('Bilans płynów (doba od ' + (UST.dobaOd || '07:00') + '): ' + [ bw ? 'wczoraj ' + (bw.bil > 0 ? '+' : '') + fmt(bw.bil) + ' ml' + (bw.niepelny ? ' (niepełny)' : '') : null, bd ? 'dziś ' + (bd.bil > 0 ? '+' : '') + fmt(bd.bil) + ' ml' + (bd.niepelny ? ' (niepełny)' : '') : null ].filter(Boolean).join(', ') + '.');
   L.push('', 'WYNIKI:');
-  const wy = [ [ 'wyn.kreat', 'kreatynina' ], [ 'wyn.kreatWyj', 'kreatynina wyjściowa' ], [ 'wyn.mocznik', 'mocznik' ], [ 'wyn.bili', 'bilirubina' ], [ 'wyn.plytki', 'płytki', '×10³/µl' ], [ 'wyn.wbc', 'leukocyty', '×10³/µl' ], [ 'wyn.hb', 'Hb', 'g/dl' ], [ 'wyn.na', 'Na', 'mmol/l' ], [ 'wyn.k', 'K', 'mmol/l' ] ]
+  const wy = [ [ 'wyn.kreat', 'kreatynina' ], [ 'wyn.kreatWyj', 'kreatynina wyjściowa' ], [ 'wyn.mocznik', 'mocznik' ], [ 'wyn.bili', 'bilirubina' ], [ 'wyn.plytki', 'płytki', '×10³/µl' ], [ 'wyn.wbc', 'leukocyty', '×10³/µl' ], [ 'wyn.hb', 'Hb', 'g/dl' ], [ 'wyn.ht', 'Ht', '%' ], [ 'wyn.na', 'Na', 'mmol/l' ], [ 'wyn.k', 'K', 'mmol/l' ] ]
     .filter(([key]) => maV(k, key)).map(([key, n, j]) => n + ' ' + fmt(val(k, key)) + ' ' + (pole(k, key).u || j || '') + ' (godz. ' + godz(czasPola(k, key)) + ')');
   L.push(wy.length ? wy.join('; ') : 'brak wpisanych wyników');
   if (maV(k, 'wyn.obraz')) L.push('Inne badania: ' + val(k, 'wyn.obraz'));
@@ -542,6 +547,7 @@ function notatkaPelna(k) {
   L.push('PONOWNA OCENA: ' + (jest(val(k, 'dec.ocena')) ? 'godz. ' + godz(val(k, 'dec.ocena')) + ' (' + data(val(k, 'dec.ocena')) + ')' : 'brak wpisu') + '.');
   if (k.notatki && k.notatki.length) L.push('', 'NOTATKI SZYBKIE:', ...k.notatki.map(n => '- ' + godz(n.t) + (n.sekcja ? ' [' + n.sekcja + ']' : '') + ': ' + n.tekst));
   const br = brakiKonsultacji(k); if (br.length) L.push('', 'Nie oceniono (brak wpisu): ' + br.map(x => x.s.tytul + ' – ' + x.braki.join(', ')).join('; ') + '.');
+  if (k.edycje && k.edycje.length) L.push('', 'Uzupełniono lub zmieniono po zakończeniu konsultacji: ' + k.edycje.map(x => data(x) + ' ' + godz(x)).join('; ') + '.');
   L.push('', 'Lekarz konsultujący: ____________________');
   return L.join('\n');
 }
@@ -559,13 +565,14 @@ function kryteriaTekst(k) {
 function notatkaSBAR(k) {
   const d = daneSkal(k); const n2 = S.news2(d), s2 = S.sofa2(d); const dec = DECYZJE.find(x => x[0] === val(k, 'dec.decyzja'));
   return [ 'SBAR – konsultacja AiIT ' + data(k.utworzono) + ' ' + godz(k.utworzono) + (k.demo ? ' [DEMO]' : ''),
-    'S: ' + etykOdd(k) + ', s. ' + (val(k, 'wez.sala') || '–') + ', ' + etykChory(k) + '. Powód: ' + ((val(k, 'wez.powod') || []).join(', ') || '–') + '. NEWS2 ' + n2.suma + ' (' + n2.kompletnosc + '). Oddechy ' + fmt(d.rr) + ', SpO2 ' + fmt(d.spo2) + '%, MAP ' + fmt(d.map) + ', HR ' + fmt(d.hr) + ', ACVPU ' + (d.acvpu || '–') + '.',
+    'S: ' + (etykId(k) ? etykId(k) + ', ' : '') + etykOdd(k) + ', s. ' + (val(k, 'wez.sala') || '–') + ', ' + etykChory(k) + '. Powód: ' + ((val(k, 'wez.powod') || []).join(', ') || '–') + '. NEWS2 ' + n2.suma + ' (' + n2.kompletnosc + '). Oddechy ' + fmt(d.rr) + ', SpO2 ' + fmt(d.spo2) + '%, MAP ' + fmt(d.map) + ', HR ' + fmt(d.hr) + ', ACVPU ' + (d.acvpu || '–') + '.',
     'B: ' + (val(k, 'wyw.rozp') || 'rozpoznanie –') + '. Leki krytyczne: ' + ((val(k, 'wyw.leki') || []).join(', ') || '–') + '. Stan sprzed choroby: ' + (val(k, 'wyw.przed') || '–') + '.',
     'A: ' + tekstPiatki(k).join(' | ') + '. SOFA-2 ' + s2.suma + ' (' + s2.kompletnosc + '). ' + tekstWlewow(k) + '.',
     'R: ' + (dec ? dec[1] : 'decyzja –') + '. Zalecenia: ' + (ZALECENIA.filter(([id]) => val(k, 'zal.' + id) === 'tak').map(([id, n]) => n + (val(k, 'zal.' + id + '.t') ? ' – ' + val(k, 'zal.' + id + '.t') : '')).join('; ') || '–') + '. Wezwać ponownie, jeśli: ' + kryteriaTekst(k) + ' Ponowna ocena: ' + godz(val(k, 'dec.ocena')) + '.' ].join('\n');
 }
 
 // ---------- Ekran konsultacji ----------
+const STATUS_TXT = { otwarta: 'otwartą', zakonczona: 'zakończoną', przekazana: 'przekazaną' };
 function paskPiatki(k) {
   return h('div', { class: 'piatka', id: 'piatka' }, PIATKA.map(([id, n]) => { const s = piatkaStan(k, id);
     const znak = { p: '○', z: '✓', o: '!', k: '!!', n: '–' }[s.stan];
@@ -577,15 +584,18 @@ EKRANY.konsultacja = function () {
   if (ui.ekran === 'resus' && k) return ekranResus(k);
   if (ui.ekran === 'wznow' && k) return ekranWznow(k);
   if (ui.ekran === 'tryb') return ekranTrybu();
-  if (!k || k.archiwum || ui.ekran !== 'krok') return ekranStartuKonsultacji();
+  if (!k || ui.ekran !== 'krok') return ekranStartuKonsultacji();
   const kroki = krokiA(k); let i = kroki.findIndex(s => s.id === k.krok); if (i < 0) { i = 0; k.krok = kroki[0].id; }
   const s = kroki[i];
   const naglowek = h('div', { class: 'gora' },
-    h('div', { class: 'skala' }, h('div', null, h('h1', null, s.tytul), h('div', { class: 'pod' }, etykOdd(k) + ' · ' + (val(k, 'wez.sala') || 's. –') + ' · ' + etykChory(k), k.demo ? h('span', { class: 'demo' }, 'DEMO') : null)),
+    h('div', { class: 'skala' }, h('div', null, h('h1', null, s.tytul), h('div', { class: 'pod' }, [ etykId(k) || 'bez identyfikacji', etykOdd(k), etykChory(k) ].join(' · '), k.demo ? h('span', { class: 'demo' }, 'DEMO') : null)),
       h('button', { class: 'maly', onclick: () => listaKrokow(k) }, (i + 1) + '/' + kroki.length + ' ▾')),
     paskPiatki(k),
     h('div', { class: 'postep' }, kroki.map((x, j) => h('i', { class: j === i ? 'a' : (x.wymagane(k).every(([, ok]) => ok) && j < i ? 'd' : '') }))));
-  const tresc = h('div', { class: 'tresc zkrok' }, s.render(k));
+  const edycja = k.archiwum || k.status !== 'otwarta';
+  const tresc = h('div', { class: 'tresc zkrok' },
+    edycja ? h('div', { class: 'pasek uw' }, '✎ Edytujesz konsultację ' + (k.archiwum ? 'z archiwum' : STATUS_TXT[k.status]) + '. Zmiany zostaną odnotowane w notatce z datą i godziną.') : null,
+    s.render(k));
   const stopka = h('div', { class: 'stopka' },
     h('button', { onclick: () => { if (i > 0) idzKrok(kroki[i - 1].id); }, 'aria-label': 'Wstecz' }, '◀'),
     h('button', { onclick: () => notatkaSzybka(k) }, '✎ Notatka'),
@@ -615,12 +625,13 @@ function ekranWznow(k) {
     h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => idzDo('dyzur') }, 'Przejdź do dyżuru')));
 }
 function ekranStartuKonsultacji() {
-  const otwarte = KONS.filter(k => !k.archiwum && k.status === 'otwarta').sort((a, b) => b.zmieniono - a.zmieniono);
+  const otwarte = KONS.filter(k => !k.archiwum).sort((a, b) => b.zmieniono - a.zmieniono);
   return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Konsultacja')), h('div', { class: 'tresc' },
     h('button', { class: 'pelny glowny', onclick: () => idzDo('konsultacja', 'tryb') }, '+ Nowa konsultacja'),
-    otwarte.length ? h('div', { class: 'karta', style: 'margin-top:12px' }, h('h2', null, 'Otwarte konsultacje'), h('ul', { class: 'lista' }, otwarte.map(k => h('li', null,
-      h('button', { class: 'pelny', style: 'text-align:left', onclick: () => { ui.kid = k.id; idzKrok(k.krok || 'k0'); } }, etykOdd(k) + ' · ' + (val(k, 'wez.sala') || 's. –') + ' · ' + etykChory(k) + (k.demo ? ' · DEMO' : ''),
-        h('div', { class: 'male' }, 'Krok: ' + ((KROKI[k.krok] || {}).tytul || '–') + ' · zmieniono ' + godz(k.zmieniono))))))) : null));
+    otwarte.length ? h('div', { class: 'karta', style: 'margin-top:12px' }, h('h2', null, 'Konsultacje z tego dyżuru'), h('ul', { class: 'lista' }, otwarte.map(k => h('li', null,
+      h('button', { class: 'pelny', style: 'text-align:left', onclick: () => otworzKonsultacje(k) }, (etykId(k) || 'bez identyfikacji') + ' · ' + etykOdd(k) + ' · ' + etykChory(k) + (k.demo ? ' · DEMO' : ''),
+        h('div', { class: 'male' }, 'Status: ' + STATUS_TXT[k.status].replace(/ą$/, 'a') + ' · krok: ' + ((KROKI[k.krok] || {}).tytul || '–') + ' · zmieniono ' + godz(k.zmieniono))))))) : null,
+    h('p', { class: 'male', style: 'margin-top:10px' }, 'Starsze konsultacje otworzysz i poprawisz z zakładki „Archiwum”.')));
 }
 function ekranTrybu() {
   const nowa = () => { if (!DYZUR.start) { DYZUR.start = Date.now(); zapiszDyzur(); } const k = nowaKonsultacja(); k.krok = 'k0'; KONS.push(k); zapisz(k); ui.kid = k.id; idzKrok('k0'); };
@@ -630,25 +641,127 @@ function ekranTrybu() {
     h('button', { class: 'pelny', style: 'min-height:72px;margin-top:10px', onclick: () => komunikat('Pełny tryb C powstanie w Etapie 2. Skrót (zakres interwencji) jest w trybie A.') }, 'C. Cele leczenia i ograniczenie terapii – Etap 2')));
 }
 
-// ---------- Tryb resuscytacji ----------
-let resusTimer = null;
-function otworzResus(k) { if (!k.resus) { k.resus = { start: Date.now(), stemple: [], rosc: null }; zapisz(k); } ui.kid = k.id; ui.tab = 'konsultacja'; ui.ekran = 'resus'; render(true); }
+// ---------- Tryb resuscytacji (wzorowany na Resus Time) ----------
+const RESUS_TIME_URL = 'https://apps.apple.com/app/id6760312319';
+let resusTimer = null, metronomTimer = null, audioCtx = null, wakeLock = null;
+const sygnalyWykonane = new Set();
+function audio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // dźwięk także przy wyciszonym telefonie (iOS 17+)
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) { audioCtx = null; }
+  return audioCtx;
+}
+function pisk(n, czas, hz) {
+  const k = aktualna(); if (k && k.resus && k.resus.cisza) return;
+  const c = audio(); if (!c) return;
+  for (let i = 0; i < n; i++) {
+    const o = c.createOscillator(), g = c.createGain(); const t0 = c.currentTime + i * (czas + 0.12);
+    o.type = 'square'; o.frequency.value = hz || 880; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + czas);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + czas + 0.02);
+  }
+}
+function metronom(wl) {
+  clearInterval(metronomTimer); metronomTimer = null;
+  if (!wl) return;
+  const R = MER.tresc.reguly.resus;
+  metronomTimer = setInterval(() => { const c = audio(); if (!c) return; const o = c.createOscillator(), g = c.createGain(); const t0 = c.currentTime;
+    o.frequency.value = 1500; g.gain.setValueAtTime(0.3, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04); o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + 0.05); }, 60000 / R.metronom);
+}
+async function trzymajEkran(wl) {
+  try { if (wl && 'wakeLock' in navigator && !wakeLock) wakeLock = await navigator.wakeLock.request('screen'); if (!wl && wakeLock) { await wakeLock.release(); wakeLock = null; } } catch (e) { wakeLock = null; }
+}
+function otworzResus(k) {
+  audio();
+  if (k.resus && k.resus.koniec) { k.resusPoprzednie = k.resusPoprzednie || []; k.resusPoprzednie.push(k.resus); k.resus = null; }
+  if (!k.resus) { k.resus = { start: Date.now(), stemple: [ { t: Date.now(), co: 'Start resuscytacji' } ], rosc: null, cyklStart: Date.now(), adrOst: null, adrN: 0, wyl: 0, wylOst: null, lista: {}, metronom: false, cisza: false }; zapisz(k); }
+  ui.kid = k.id; ui.tab = 'konsultacja'; ui.ekran = 'resus'; trzymajEkran(true); render(true);
+}
+function zamknijResus(k, zakoncz) {
+  clearInterval(resusTimer); metronom(false); trzymajEkran(false);
+  if (zakoncz) { k.resus.koniec = Date.now(); k.resus.stemple.push({ t: k.resus.koniec, co: 'Koniec trybu resuscytacji' }); k.resus.metronom = false; zapisz(k); }
+  idzKrok(k.krok || 'k0');
+}
+function mmss(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return dwa(Math.floor(s / 60)) + ':' + dwa(s % 60); }
+function stanTimerow(r, teraz) {
+  const R = MER.tresc.reguly.resus;
+  const pozostalo = r.rosc ? null : R.cyklS * 1000 - (teraz - r.cyklStart);
+  const rko = r.rosc ? { klasa: 'z', tekst: 'ROSC ' + godz(r.rosc), opis: 'Cykl zatrzymany' }
+    : pozostalo <= 0 ? { klasa: 'k migaj', tekst: '00:00', opis: 'OCENA RYTMU – dotknij' }
+    : pozostalo <= R.ostrzezenieS * 1000 ? { klasa: 'o', tekst: mmss(pozostalo), opis: 'Przygotuj ocenę rytmu i defibrylator' }
+    : { klasa: '', tekst: mmss(pozostalo), opis: 'Cykl RKO ' + (R.cyklS / 60) + ' min' };
+  let adr;
+  if (!r.adrOst) adr = { klasa: '', tekst: '—', opis: 'Nie podano. Dotknij po podaniu.' };
+  else { const od = teraz - r.adrOst;
+    adr = od >= R.adrenalinaDoMin * MIN ? { klasa: 'k migaj', tekst: mmss(od), opis: 'Ponad ' + R.adrenalinaDoMin + ' min od dawki' }
+      : od >= R.adrenalinaOdMin * MIN ? { klasa: 'o', tekst: mmss(od), opis: R.adrenalinaOdMin + '–' + R.adrenalinaDoMin + ' min – czas na kolejną dawkę' }
+      : { klasa: 'z', tekst: mmss(od), opis: 'Od ostatniej dawki (' + r.adrN + ')' }; }
+  const wyl = { klasa: r.wyl >= R.wyladowaniaPrzedLekami ? 'o' : '', tekst: String(r.wyl), opis: r.wylOst ? 'Ostatnie ' + mmss(teraz - r.wylOst) + ' temu' : 'Dotknij po wyładowaniu' };
+  return { rko, adr, wyl, pozostalo };
+}
+function sygnaly(r, s, teraz) {
+  const R = MER.tresc.reguly.resus;
+  const raz = (klucz, fn) => { if (!sygnalyWykonane.has(klucz)) { sygnalyWykonane.add(klucz); fn(); } };
+  if (!r.rosc && s.pozostalo != null) {
+    if (s.pozostalo <= R.ostrzezenieS * 1000 && s.pozostalo > 0) raz('ost' + r.cyklStart, () => pisk(2, 0.12, 880));
+    if (s.pozostalo <= 0) { const n = Math.floor(-s.pozostalo / 5000); if (n < 6) raz('koniec' + r.cyklStart + ':' + n, () => pisk(3, 0.25, 1200)); }
+  }
+  if (r.adrOst) {
+    const od = teraz - r.adrOst;
+    if (od >= R.adrenalinaOdMin * MIN) raz('adr3' + r.adrOst, () => pisk(2, 0.18, 660));
+    if (od >= R.adrenalinaDoMin * MIN) raz('adr5' + r.adrOst, () => pisk(4, 0.18, 660));
+  }
+}
+function kafel(id, tytul, s, onclick) {
+  return h('button', { id, class: 'kafel ' + s.klasa, onclick }, h('div', { class: 'kt' }, tytul), h('div', { class: 'kw' }, s.tekst), h('div', { class: 'ko' }, s.opis));
+}
 function ekranResus(k) {
-  const r = k.resus; const stoper = h('div', { class: 'stoper', id: 'stoper' }, '00:00');
-  clearInterval(resusTimer);
-  const tick = () => { const el = document.getElementById('stoper'); if (!el || ui.ekran !== 'resus') { clearInterval(resusTimer); return; } const s = Math.floor((Date.now() - r.start) / 1000); el.textContent = dwa(Math.floor(s / 60)) + ':' + dwa(s % 60); };
-  resusTimer = setInterval(tick, 500); setTimeout(tick, 0);
-  const stempel = co => { r.stemple.push({ t: Date.now(), co }); zapisz(k); render(); };
-  const przyciski = [ 'Adrenalina', 'Wyładowanie', 'Amiodaron', 'Intubacja', 'Dostęp naczyniowy', 'Inny lek' ];
-  return h('div', null, h('div', { class: 'gora' }, h('h1', { class: 'kr' }, 'Tryb resuscytacji'), h('div', { class: 'pod' }, 'Start ' + godz(r.start) + ' · ' + etykOdd(k))),
-    h('div', { class: 'tresc' }, stoper,
-      h('div', { class: 'wiersz2' }, przyciski.map(p => h('button', { style: 'min-height:64px', onclick: () => {
-        if (p === 'Inny lek') { const t = h('input', { placeholder: 'Nazwa i dawka' }); okno([ h('h2', null, 'Inny lek'), t, h('button', { class: 'pelny glowny', style: 'margin-top:10px', onclick: () => { zamknijOkno(); if (t.value.trim()) stempel(t.value.trim()); } }, 'Zapisz godzinę') ]); setTimeout(() => t.focus(), 50); }
-        else stempel(p); } }, p))),
-      h('button', { class: 'pelny glowny', style: 'margin-top:10px;min-height:64px', onclick: () => { r.rosc = Date.now(); r.stemple.push({ t: r.rosc, co: 'ROSC' }); zapisz(k); render(); } }, 'ROSC'),
+  const r = k.resus; const R = MER.tresc.reguly.resus;
+  clearInterval(resusTimer); metronom(r.metronom && !r.koniec);
+  const log = co => { r.stemple.push({ t: Date.now(), co }); zapisz(k); };
+  const s0 = stanTimerow(r, Date.now());
+  const odswiez = () => {
+    if (ui.ekran !== 'resus') { clearInterval(resusTimer); metronom(false); return; }
+    const teraz = Date.now(); const s = stanTimerow(r, teraz);
+    const el = document.getElementById('stoper'); if (el) el.textContent = mmss(teraz - r.start);
+    [ [ 'kRko', s.rko ], [ 'kAdr', s.adr ], [ 'kWyl', s.wyl ] ].forEach(([id, st]) => { const b = document.getElementById(id); if (!b) return; b.className = 'kafel ' + st.klasa; b.querySelector('.kw').textContent = st.tekst; b.querySelector('.ko').textContent = st.opis; });
+    sygnaly(r, s, teraz); aktywnosc();
+  };
+  resusTimer = setInterval(odswiez, 250); setTimeout(odswiez, 0);
+  const ocenaRytmu = () => okno([ h('h2', null, 'Ocena rytmu'),
+    h('button', { class: 'pelny alarm', style: 'min-height:60px', onclick: () => { zamknijOkno(); log('Rytm do defibrylacji (VF/pVT)'); r.cyklStart = Date.now(); zapisz(k); render(); } }, 'Do defibrylacji (VF/pVT)'),
+    h('button', { class: 'pelny', style: 'min-height:60px;margin-top:8px', onclick: () => { zamknijOkno(); log('Rytm niedefibrylacyjny (PEA/asystolia)'); r.cyklStart = Date.now(); zapisz(k); render(); } }, 'Niedefibrylacyjny (PEA/asystolia)'),
+    h('button', { class: 'pelny glowny', style: 'min-height:60px;margin-top:8px', onclick: () => { zamknijOkno(); r.rosc = Date.now(); log('ROSC'); render(); } }, 'ROSC'),
+    h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => { zamknijOkno(); log('Ocena rytmu – bez zmian'); r.cyklStart = Date.now(); zapisz(k); render(); } }, 'Bez zmian – nowy cykl 2 min') ]);
+  const cofnij = h('button', { class: 'maly', onclick: () => { const x = r.stemple.pop(); if (x) { if (x.co === 'Adrenalina') { r.adrN = Math.max(0, r.adrN - 1); const p = r.stemple.filter(y => y.co === 'Adrenalina').pop(); r.adrOst = p ? p.t : null; } if (x.co === 'Wyładowanie') { r.wyl = Math.max(0, r.wyl - 1); const p = r.stemple.filter(y => y.co === 'Wyładowanie').pop(); r.wylOst = p ? p.t : null; } zapisz(k); render(); } } }, '↶ Cofnij ostatni wpis');
+  const rytmy = r.stemple.filter(x => /^Rytm/.test(x.co)); const ostRytm = rytmy.length ? rytmy[rytmy.length - 1].co : null;
+  const przyp = [];
+  if (ostRytm && /niedefibrylacyjny/.test(ostRytm) && !r.adrN) przyp.push(R.przypomnienia.niedefibrylacyjny);
+  if (r.wyl >= R.wyladowaniaPrzedLekami) przyp.push(R.przypomnienia.defibrylacyjny);
+  return h('div', null, h('div', { class: 'gora' },
+      h('div', { class: 'skala' }, h('div', null, h('h1', { class: 'kr' }, 'Resuscytacja'), h('div', { class: 'pod' }, 'Start ' + godz(r.start) + ' · ' + (etykId(k) || etykOdd(k)))),
+        h('div', { class: 'stoper', id: 'stoper', style: 'font-size:34px;margin:0' }, mmss(Date.now() - r.start))),
+      h('div', { class: 'chipy' },
+        h('button', { class: 'chip' + (r.cisza ? '' : ' wyb'), onclick: () => { r.cisza = !r.cisza; zapisz(k); if (!r.cisza) pisk(1, 0.1); render(); } }, r.cisza ? '🔇 Dźwięk wyłączony' : '🔊 Dźwięk'),
+        h('button', { class: 'chip' + (r.metronom ? ' wyb' : ''), onclick: () => { r.metronom = !r.metronom; zapisz(k); render(); } }, '♩ Metronom ' + R.metronom + '/min'))),
+    h('div', { class: 'tresc' },
+      R.status !== 'zatwierdzone' ? h('div', { class: 'pasek uw' }, 'Czasy i przypomnienia według ERC 2025 czekają na Twoje zatwierdzenie (Ustawienia → Źródła i progi).') : null,
+      kafel('kRko', 'RKO', s0.rko, () => { audio(); if (r.rosc) { r.rosc = null; r.cyklStart = Date.now(); log('Utrata ROSC – wznowienie RKO'); render(); } else ocenaRytmu(); }),
+      kafel('kAdr', 'Adrenalina', s0.adr, () => { audio(); r.adrOst = Date.now(); r.adrN++; log('Adrenalina'); render(); }),
+      kafel('kWyl', 'Wyładowania', s0.wyl, () => { audio(); r.wyl++; r.wylOst = Date.now(); log('Wyładowanie'); render(); }),
+      przyp.length ? h('div', { class: 'pasek uw' }, przyp.join(' ') + ' ' + R.przypomnienia.adrenalina) : null,
+      h('div', { class: 'wiersz2', style: 'margin-top:4px' }, [ 'Amiodaron', 'Intubacja / SGA', 'Dostęp IV/IO', 'Inny lek' ].map(p => h('button', { style: 'min-height:56px', onclick: () => {
+        if (p === 'Inny lek') { const t = h('input', { placeholder: 'Nazwa' }); okno([ h('h2', null, 'Inny lek / zdarzenie'), t, h('button', { class: 'pelny glowny', style: 'margin-top:10px', onclick: () => { zamknijOkno(); if (t.value.trim()) { log(t.value.trim()); render(); } } }, 'Zapisz godzinę') ]); setTimeout(() => t.focus(), 50); }
+        else { log(p); render(); } } }, p))),
       r.rosc ? h('div', { style: 'margin-top:10px' }, kartaInfo('poROSC')) : null,
-      h('div', { class: 'karta', style: 'margin-top:10px' }, h('h2', null, 'Oś czasu'), h('ul', { class: 'lista' }, r.stemple.slice().reverse().map(s => h('li', null, h('b', null, godz(s.t)), ' · +' + trwanie(s.t - r.start) + ' · ' + s.co)))),
-      h('button', { class: 'pelny', onclick: () => { clearInterval(resusTimer); idzKrok(k.krok || 'k0'); } }, 'Wróć do konsultacji')));
+      h('details', { class: 'karta', style: 'margin-top:10px' }, h('summary', null, 'Przyczyny odwracalne (4H/4T) ' + Object.values(r.lista || {}).filter(Boolean).length + '/' + R.przyczyny.length),
+        h('div', { class: 'chipy' }, R.przyczyny.map(p => h('button', { class: 'chip' + ((r.lista || {})[p] ? ' wyb n' : ''), onclick: () => { r.lista = r.lista || {}; r.lista[p] = !r.lista[p]; if (r.lista[p]) log('Sprawdzono: ' + p); zapisz(k); render(); } }, ((r.lista || {})[p] ? '✓ ' : '') + p))),
+        h('p', { class: 'male' }, 'Źródło: ' + R.zrodlo)),
+      h('div', { class: 'karta' }, h('div', { class: 'skala' }, h('h2', null, 'Oś czasu'), cofnij), h('ul', { class: 'lista' }, r.stemple.slice().reverse().map(s => h('li', null, h('b', null, godz(s.t)), ' · +' + mmss(s.t - r.start) + ' · ' + s.co)))),
+      h('a', { href: RESUS_TIME_URL, target: '_blank', rel: 'noopener', class: 'pelny', style: 'display:block;text-align:center;padding:14px;border:1px solid var(--lin);border-radius:10px;color:var(--txt);text-decoration:none;margin-bottom:8px' }, 'Otwórz aplikację Resus Time (intensywna.pl)'),
+      h('div', { class: 'wiersz' }, h('button', { class: 'pelny', onclick: () => zamknijResus(k, false) }, 'Wróć do konsultacji'),
+        h('button', { class: 'pelny', onclick: () => potwierdz('Zakończyć tryb resuscytacji? Oś czasu zostanie w notatce.', () => zamknijResus(k, true), { tak: 'Zakończ' }) }, 'Zakończ resuscytację'))));
 }
 
 // ---------- Stopery ----------
@@ -672,3 +785,190 @@ function stoperCRT(k) {
   };
   okno([ h('h2', null, 'Stoper CRT'), info, opis, btn, h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => { clearInterval(t); zamknijOkno(); } }, 'Anuluj') ]);
 }
+
+// ---------- Identyfikacja i kod kreskowy ----------
+function etykId(k) { return [ val(k, 'pac.ini'), val(k, 'pac.hc') ? 'HC ' + val(k, 'pac.hc') : null, val(k, 'pac.id') ? 'ID ' + val(k, 'pac.id') : null ].filter(Boolean).join(' · '); }
+function svgKodu(tekst) {
+  const kod = S.code128(tekst); if (!kod) return null;
+  const NS = 'http://www.w3.org/2000/svg'; const cicha = 10;
+  const moduly = kod.szerokosci.split('').reduce((a, c) => a + Number(c), 0) + 2 * cicha;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + moduly + ' 60'); svg.setAttribute('width', '100%'); svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('shape-rendering', 'crispEdges'); svg.style.cssText = 'background:#fff;height:140px;display:block';
+  let x = cicha;
+  kod.szerokosci.split('').forEach((c, i) => { const w = Number(c); if (i % 2 === 0) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', x); r.setAttribute('y', 0); r.setAttribute('width', w); r.setAttribute('height', 60); r.setAttribute('fill', '#000'); svg.append(r); } x += w; });
+  return svg;
+}
+function pokazKod(k, zrodlo) {
+  const z = zrodlo || (val(k, 'pac.id') ? 'id' : 'hc');
+  const tekst = z === 'id' ? val(k, 'pac.id') : val(k, 'pac.hc');
+  const svg = tekst ? svgKodu(tekst) : null;
+  okno([ h('h2', null, 'Kod kreskowy (Code 128)'),
+    h('div', { class: 'chipy', style: 'margin-bottom:10px' }, [ [ 'id', 'Wewnętrzny numer ID' ], [ 'hc', 'Numer historii choroby' ] ].map(([w, l]) => h('button', { class: 'chip' + (z === w ? ' wyb' : ''), onclick: () => pokazKod(k, w) }, l))),
+    !tekst ? h('div', { class: 'pasek uw' }, 'Najpierw wpisz ' + (z === 'id' ? 'wewnętrzny numer ID' : 'numer historii choroby') + '.')
+      : !svg ? h('div', { class: 'pasek uw' }, 'Tego numeru nie da się zakodować: kod Code 128 przyjmuje tylko znaki bez polskich liter.')
+      : h('div', { style: 'background:#fff;padding:16px 8px;border-radius:10px' }, svg, h('div', { style: 'color:#000;text-align:center;font:600 18px monospace;margin-top:6px;letter-spacing:2px' }, tekst)),
+    h('p', { class: 'male' }, 'Ustaw jasność ekranu na maksimum. Czytnik odczytuje kod bezpośrednio z ekranu telefonu.'),
+    h('button', { class: 'pelny', onclick: zamknijOkno }, 'Zamknij') ]);
+}
+
+// ---------- Skaner kodu kreskowego (aparat, Code 128; obraz przetwarzany tylko w telefonie) ----------
+let skaner = null;
+function zatrzymajSkaner() { if (!skaner) return; clearInterval(skaner.timer); if (skaner.strumien) skaner.strumien.getTracks().forEach(x => x.stop()); skaner = null; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) zatrzymajSkaner(); });
+function liniaJasnosci(d, n, krok) { const lum = new Float32Array(n); for (let i = 0; i < n; i++) { const j = 4 * i * krok; lum[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]; } return lum; }
+async function skanujKod(k) {
+  zatrzymajSkaner();
+  const video = h('video', { muted: true, autoplay: true, style: 'width:100%;max-height:46vh;object-fit:cover;border-radius:10px;background:#000;display:block' });
+  video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+  const stan = h('p', { class: 'male' }, 'Uruchamiam aparat…');
+  okno([ h('h2', null, 'Skanuj kod z opaski'),
+    h('div', { style: 'position:relative' }, video, h('div', { style: 'position:absolute;left:5%;right:5%;top:50%;height:2px;background:#ef5350;box-shadow:0 0 6px #ef5350' })),
+    stan, h('p', { class: 'male' }, 'Ustaw kod wzdłuż czerwonej linii, 10–20 cm od aparatu, w dobrym świetle. Aplikacja czyta kody Code 128; obraz nie jest zapisywany ani wysyłany.'),
+    h('button', { class: 'pelny', onclick: () => { zatrzymajSkaner(); zamknijOkno(); } }, 'Anuluj') ]);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { stan.textContent = 'Ten telefon nie udostępnia aparatu aplikacji. Wpisz numer ręcznie.'; return; }
+  try {
+    const strumien = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    skaner = { strumien }; video.srcObject = strumien; await video.play();
+  } catch (e) {
+    zatrzymajSkaner();
+    stan.textContent = 'Brak dostępu do aparatu (' + (e.name || 'błąd') + '). Zezwól aplikacji na użycie aparatu i spróbuj ponownie albo wpisz numer ręcznie.'; return;
+  }
+  audio();
+  stan.textContent = 'Szukam kodu…';
+  const cv = document.createElement('canvas'); const ctx = cv.getContext('2d', { willReadFrequently: true });
+  let poprzedni = null;
+  skaner.timer = setInterval(() => {
+    if (!document.body.contains(video)) { zatrzymajSkaner(); return; }
+    if (!video.videoWidth) return;
+    aktywnosc();
+    const sk = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
+    const W = Math.round(video.videoWidth * sk), H = Math.round(video.videoHeight * sk);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    ctx.drawImage(video, 0, 0, W, H);
+    const odczyty = {}; const dodaj = tx => { if (tx) odczyty[tx] = (odczyty[tx] || 0) + 1; };
+    for (let r = 0; r < 13; r++) dodaj(S.czytajLinie(liniaJasnosci(ctx.getImageData(0, Math.round(H * (0.3 + 0.4 * r / 12)), W, 1).data, W, 1)));
+    for (let c = 0; c < 9; c++) dodaj(S.czytajLinie(liniaJasnosci(ctx.getImageData(Math.round(W * (0.3 + 0.4 * c / 8)), 0, 1, H).data, H, 1)));
+    const naj = Object.entries(odczyty).sort((a, b) => b[1] - a[1])[0];
+    if (!naj) { poprzedni = null; return; }
+    if (naj[1] >= 2 || poprzedni === naj[0]) { zatrzymajSkaner(); pisk(1, 0.12, 1400); wynikSkanu(k, naj[0]); }
+    else poprzedni = naj[0];
+  }, 140);
+}
+function wynikSkanu(k, tekst) {
+  if (S.wygladaNaPesel(tekst)) {
+    okno([ h('h2', null, 'To wygląda na numer PESEL'), h('p', null, 'Odczytany kod ma 11 cyfr z poprawną cyfrą kontrolną numeru PESEL. Aplikacja nie przechowuje numeru PESEL, więc go nie wpisuję.'),
+      h('button', { class: 'pelny glowny', onclick: () => skanujKod(k) }, 'Skanuj inny kod'), h('button', { class: 'pelny', style: 'margin-top:8px', onclick: zamknijOkno }, 'Zamknij') ]);
+    return;
+  }
+  const wpisz = (key, nazwa) => { const st = val(k, key);
+    return h('button', { class: 'pelny' + (key === 'pac.id' ? ' glowny' : ''), style: 'margin-top:8px', onclick: () => { ustaw(k, key, tekst); zamknijOkno(); render(); } },
+      'Wpisz jako ' + nazwa, st && st !== tekst ? h('div', { class: 'male' }, 'zastąpi: ' + st) : null); };
+  okno([ h('h2', null, 'Odczytano kod'), h('div', { style: 'font:600 22px ui-monospace,Menlo,monospace;text-align:center;padding:12px;background:var(--pow2);border-radius:10px;word-break:break-all' }, tekst),
+    wpisz('pac.id', 'wewnętrzny numer ID'), wpisz('pac.hc', 'numer historii choroby'),
+    h('div', { class: 'wiersz', style: 'margin-top:8px' }, h('button', { class: 'pelny', onclick: () => skanujKod(k) }, 'Skanuj ponownie'), h('button', { class: 'pelny', onclick: zamknijOkno }, 'Anuluj')) ]);
+}
+
+// ---------- Kalkulator OIT (APACHE II, SAPS II, SOFA, SOFA-2) ----------
+const PRZYJECIE_SAPS = [ [ 'planowe', 'Planowe chirurgiczne' ], [ 'internistyczne', 'Internistyczne' ], [ 'nieplanowe', 'Nieplanowe chirurgiczne' ] ];
+const CHOROBY_SAPS = [ [ 'brak', 'Brak' ], [ 'przerzuty', 'Nowotwór z przerzutami' ], [ 'hemato', 'Nowotwór układu krwiotwórczego' ], [ 'aids', 'AIDS' ] ];
+const TYP_APACHE = [ [ 'nieoperowany', 'Bez operacji' ], [ 'nagla', 'Po operacji w trybie nagłym' ], [ 'planowa', 'Po operacji planowej' ] ];
+const NAZWY_SKLADOWYCH = { temp: 'temperatura', map: 'MAP', hr: 'tętno', rr: 'oddechy', oksygenacja: 'oksygenacja', ph: 'pH', sod: 'sód', potas: 'potas', kreatynina: 'kreatynina', ht: 'hematokryt', wbc: 'leukocyty', gcs: 'GCS', wiek: 'wiek', przewlekle: 'choroby przewlekłe',
+  sbp: 'SBP', pf: 'PaO2/FiO2', mocznik: 'mocznik', diureza: 'diureza dobowa', hco3: 'HCO3-', bilirubina: 'bilirubina', choroby: 'choroby przewlekłe', przyjecie: 'typ przyjęcia',
+  mozg: 'mózg', oddechowy: 'oddechowy', krazenie: 'krążenie', watroba: 'wątroba', nerki: 'nerki', hemostaza: 'hemostaza', krzepniecie: 'krzepnięcie', oun: 'OUN' };
+function wynikiKalkulatora(k) {
+  const d = daneSkal(k);
+  return [ [ 'APACHE II', S.apache2(d), 'USA' ], [ 'SAPS II', S.saps2(d), 'EU' ], [ 'SOFA (1996)', S.sofa1996(d), 'INT' ], [ 'SOFA-2', S.sofa2(d), 'INT' ] ];
+}
+function paskWynikow(k) {
+  return h('div', { class: 'wiersz', style: 'justify-content:space-between;align-items:flex-start;font-size:14px' }, wynikiKalkulatora(k).map(([n, r]) =>
+    h('div', { style: 'text-align:center;flex:1' }, h('div', { class: 'male' }, n), h('b', { style: 'font-size:20px' }, r.suma), h('div', { class: 'male' }, r.policzone + '/' + Object.keys(r.uklady).length,
+      (() => { if (!pokazRyzyko(k)) return null; const sm = smiertelnosc(k, n, r); return h('div', { style: 'color:var(--txt)' }, sm && sm.wartosc ? sm.wartosc : '–'); })()))));
+}
+// Przewidywana śmiertelność: SAPS II (Le Gall 1993), APACHE II (Knaus 1985), SOFA (Ferreira 2001). SOFA-2 – brak.
+function smiertelnosc(k, nazwa, r) {
+  const R = MER.tresc.reguly; const n = Object.keys(r.uklady).length;
+  if (nazwa === 'SAPS II') return { wartosc: r.ryzyko != null ? fmt(r.ryzyko * 100, 1) + '%' : null, opis: 'szpitalna', brak: r.ryzyko == null ? 'uzupełnij wszystkie składowe (' + r.policzone + '/' + n + ')' : null, etyk: R['saps2.reguly'].etykieta };
+  if (nazwa === 'APACHE II') {
+    const typ = val(k, 'kalk.typApache'), dg = val(k, 'kalk.dgApache');
+    const brak = r.policzone < n ? 'uzupełnij wszystkie składowe (' + r.policzone + '/' + n + ')' : !typ ? 'wybierz typ przyjęcia (APACHE II)' : !dg ? 'wybierz kategorię diagnostyczną (APACHE II)' : null;
+    const ryz = brak ? null : S.apache2Ryzyko(r.suma, typ, dg);
+    return { wartosc: ryz != null ? fmt(ryz * 100, 1) + '%' : null, opis: 'szpitalna', brak: ryz == null ? (brak || 'wybierz kategorię diagnostyczną ponownie') : null, etyk: R['apache2.reguly'].etykieta + ' ' + R['apache2.smiertelnosc'].opis + '.' };
+  }
+  if (nazwa === 'SOFA (1996)') {
+    const s = r.policzone === n ? S.sofaSmiertelnosc(r.suma) : null;
+    return { wartosc: s ? fmt(s.procent, 1) + '%' : null, opis: 'na OIT', brak: s ? null : 'uzupełnij wszystkie układy (' + r.policzone + '/' + n + ')', etyk: R['sofa1996.smiertelnosc'].etykieta };
+  }
+  return null;
+}
+function pokazRyzyko(k) { return !!(k.pokazRyzyko || k.pokazRyzykoSaps); }
+function kartaWyniku(k, nazwa, r, region) {
+  const sm = smiertelnosc(k, nazwa, r);
+  const pokaz = !sm ? null : !pokazRyzyko(k)
+    ? h('button', { class: 'maly', onclick: () => { k.pokazRyzyko = true; zapisz(k); render(); } }, 'Pokaż przewidywaną śmiertelność')
+    : sm.wartosc ? h('div', { class: 'pasek inf' }, 'Przewidywana śmiertelność ' + sm.opis + ' (' + nazwa + '): ', h('b', null, sm.wartosc), h('div', { class: 'male' }, sm.etyk))
+    : h('p', { class: 'male' }, 'Przewidywana śmiertelność: ' + sm.brak + '.');
+  ui.kalkOtw = ui.kalkOtw || {};
+  return h('details', { class: 'karta', open: !!ui.kalkOtw[nazwa], ontoggle: e => { ui.kalkOtw[nazwa] = e.target.open; } }, h('summary', { style: 'justify-content:space-between;color:var(--txt)' }, h('span', null, h('b', null, nazwa), h('span', { class: 'region' }, region)),
+      h('span', { style: 'text-align:right' }, h('b', { style: 'font-size:22px' }, r.suma + ' pkt'), ' ', h('span', { class: 'male' }, r.policzone + '/' + Object.keys(r.uklady).length),
+        sm && pokazRyzyko(k) && sm.wartosc ? h('div', { class: 'male' }, 'śmiertelność ' + sm.wartosc) : null)),
+    h('ul', { class: 'lista' }, Object.entries(r.uklady).map(([u, v]) => h('li', { class: 'skala' }, h('span', null, NAZWY_SKLADOWYCH[u] || u,
+      h('div', { class: 'male' }, [ v.wsk != null ? (v.rodzaj || '') + ' ' + fmt(v.wsk, 0) : v.wartosc != null ? 'wartość ' + fmt(v.wartosc) : null, v.info, v.brak ? (v.brak === (NAZWY_SKLADOWYCH[u] || u) ? 'brak danych' : 'brak: ' + v.brak) : null, v.weryfikacja ? 'czeka na weryfikację: ' + v.weryfikacja : null, v.luka ? 'reguła R1' : null ].filter(Boolean).join(' · '))),
+      h('b', { class: v.pkt == null ? 'szary' : '' }, v.pkt == null ? '–' : v.pkt)))),
+    r.uwagaBraki ? h('p', { class: 'male' }, r.uwagaBraki) : null, pokaz);
+}
+function poleKategoriiApache(k) {
+  const typ = val(k, 'kalk.typApache'); if (!typ) return null;
+  const lista = S.apache2Kategorie(typ); const dg = val(k, 'kalk.dgApache');
+  const sel = h('select', { 'aria-label': 'Kategoria diagnostyczna (APACHE II)', onchange: e => { if (e.target.value) ustaw(k, 'kalk.dgApache', e.target.value); else { delete k.d['kalk.dgApache']; zapisz(k); } render(); } },
+    h('option', { value: '' }, '— wybierz —'), lista.map(([id, nazwa]) => h('option', { value: id, selected: id === dg }, nazwa)));
+  return h('div', { class: 'pole' }, h('div', { class: 'etyk' }, 'Główny powód przyjęcia do OIT (APACHE II – kategoria diagnostyczna)'), sel,
+    typ !== 'nieoperowany' ? h('div', { class: 'male', style: 'margin-top:4px' }, MER.tresc.reguly['apache2.smiertelnosc'].uwaga) : null);
+}
+function kalkulatorOIT(k, wKonsultacji) {
+  const sek = (tytul, ...el) => h('div', { class: 'karta' }, h('h2', null, tytul), el);
+  return [
+    h('div', { class: 'pasek inf' }, 'Wpisz dane raz – wszystkie cztery skale liczą się jednocześnie, jak w ClinCalc. Dla SAPS II i APACHE II wpisuj najgorsze wartości z 24 h. ', wKonsultacji ? 'Pola są wspólne z resztą konsultacji.' : 'Dane nie są zapisywane.'),
+    h('div', { id: 'wynikiKalk' }, liveBox(() => h('div', null, wynikiKalkulatora(k).map(([n, r, reg]) => kartaWyniku(k, n, r, reg))))),
+    sek('Przyjęcie i choroby przewlekłe',
+      fLiczba(k, 'pac.wiek', 'Wiek', 'lat', { calk: true, bezPM: true }),
+      fWybor(k, 'kalk.przyjecieSaps', 'Typ przyjęcia (SAPS II)', PRZYJECIE_SAPS),
+      fWybor(k, 'kalk.chorobySaps', 'Choroba przewlekła (SAPS II)', CHOROBY_SAPS),
+      fWybor(k, 'kalk.typApache', 'Typ przyjęcia (APACHE II)', TYP_APACHE, { po: () => { const dg = val(k, 'kalk.dgApache'), ty = val(k, 'kalk.typApache'); if (dg && !S.apache2Kategorie(ty).some(x => x[0] === dg)) { delete k.d['kalk.dgApache']; zapisz(k); } } }),
+      poleKategoriiApache(k),
+      fWybor(k, 'kalk.przewl', 'Ciężka niewydolność narządowa lub immunosupresja (APACHE II)', tak_nie)),
+    sek('Parametry',
+      h('div', { class: 'wiersz2' }, fLiczba(k, 'par.temp', 'Temperatura', '°C', { bezPM: true }), fLiczba(k, 'par.map', 'MAP', 'mmHg', { calk: true, bezPM: true }),
+        fLiczba(k, 'par.sbp', 'SBP', 'mmHg', { calk: true, bezPM: true }), fLiczba(k, 'par.hr', 'Tętno', '/min', { calk: true, bezPM: true }), fLiczba(k, 'par.rr', 'Oddechy', '/min', { calk: true, bezPM: true })),
+      fWybor(k, 'neuro.e', 'GCS – E', [ 1, 2, 3, 4 ].map(x => [ x, 'E' + x ])), fWybor(k, 'neuro.v', 'GCS – V', [ ...[ 1, 2, 3, 4, 5 ].map(x => [ x, 'V' + x ]), [ 'T', 'VT' ] ]), fWybor(k, 'neuro.m', 'GCS – M', [ 1, 2, 3, 4, 5, 6 ].map(x => [ x, 'M' + x ]))),
+    sek('Oddychanie i gazometria',
+      fWybor(k, 'par.tlenTryb', 'Tlenoterapia / wentylacja', TRYBY_TLENU),
+      fWybor(k, 'gaz.probka', 'Próbka gazometrii', [ [ 'tetnicza', 'Tętnicza' ], [ 'zylna', 'Żylna' ], [ 'wlosniczkowa', 'Włośniczkowa' ] ]),
+      h('div', { class: 'wiersz2' }, fLiczba(k, 'gaz.fio2', 'FiO2', '%', { calk: true, bezPM: true }), fLiczba(k, 'gaz.po2', 'PaO2', 'mmHg', { bezPM: true }),
+        fLiczba(k, 'gaz.pco2', 'PaCO2', 'mmHg', { bezPM: true }), fLiczba(k, 'gaz.ph', 'pH', '', { bezPM: true }), fLiczba(k, 'gaz.hco3', 'HCO3-', 'mmol/l', { bezPM: true }), fLiczba(k, 'gaz.k', 'K+', 'mmol/l', { bezPM: true })),
+      fWybor(k, 'sofa.ecmo', 'ECMO (SOFA-2)', tak_nie), fWybor(k, 'sofa.wspWykl', 'Zaawansowane wsparcie oddechowe wykluczone (SOFA-2)', tak_nie)),
+    sek('Laboratorium',
+      fLiczba(k, 'wyn.kreat', 'Kreatynina', null, { jednostki: [ 'mg/dl', 'µmol/l' ], bezPM: true }),
+      fWybor(k, 'kalk.arf', 'Ostra niewydolność nerek (APACHE II – podwaja punkty kreatyniny)', tak_nie),
+      fLiczba(k, 'wyn.mocznik', 'Mocznik', null, { jednostki: [ 'mg/dl', 'mmol/l' ], bezPM: true }),
+      fLiczba(k, 'wyn.bili', 'Bilirubina', null, { jednostki: [ 'mg/dl', 'µmol/l' ], bezPM: true }),
+      h('div', { class: 'wiersz2' }, fLiczba(k, 'wyn.na', 'Sód', 'mmol/l', { bezPM: true }), fLiczba(k, 'wyn.ht', 'Hematokryt', '%', { bezPM: true }),
+        fLiczba(k, 'wyn.wbc', 'Leukocyty', '×10³/µl', { bezPM: true }), fLiczba(k, 'wyn.plytki', 'Płytki', '×10³/µl', { bezPM: true }))),
+    sek('Nerki i diureza',
+      h('div', { class: 'wiersz2' }, fLiczba(k, 'diu.ml', 'Diureza', 'ml', { bezPM: true }), fLiczba(k, 'diu.h', 'Czas zbiórki', 'h', { bezPM: true })),
+      h('p', { class: 'male' }, 'SAPS II i SOFA (1996) wymagają zbiórki co najmniej 24 h.'),
+      fWybor(k, 'sofa.rrt', 'Leczenie nerkozastępcze', [ [ 'nie', 'Nie' ], [ 'tak', 'Tak' ], [ 'przewlekla', 'Przewlekła dializoterapia' ] ])),
+    sek('Krążenie (SOFA)', fWybor(k, 'sofa.mech', 'Mechaniczne wspomaganie krążenia', tak_nie), fWybor(k, 'sofa.lekiWykl', 'Leki wazoaktywne wykluczone przez ograniczenie terapii', tak_nie),
+      wKonsultacji ? h('p', { class: 'male' }, 'Wlewy katecholamin: ', tekstWlewow(k), ' ', h('button', { class: 'maly', onclick: () => idzKrok('C') }, 'Zmień')) : edytorWlewow(k)),
+    sek('Mózg (SOFA-2)', fWybor(k, 'neuro.sed', 'Sedacja', tak_nie), val(k, 'neuro.sed') === 'tak' ? fLiczba(k, 'neuro.gcsPrzed', 'GCS sprzed sedacji', 'pkt', { calk: true, bezPM: true }) : null,
+      fWybor(k, 'neuro.lekiMaj', 'Leczenie farmakologiczne majaczenia', tak_nie)),
+    h('div', { class: 'karta' }, h('h2', null, 'Nerki: KDIGO i eGFR'), panelNerki(k)),
+    (() => { const pasek = h('div', { style: 'position:fixed;left:0;right:0;bottom:calc(' + (wKonsultacji ? 122 : 58) + 'px + env(safe-area-inset-bottom));z-index:24;background:var(--pow);border-top:1px solid var(--lin);padding:6px 12px' }, liveBox(() => paskWynikow(k)));
+      // Pasek wyników tuż nad przyciskami kroku i dolnym paskiem, niezależnie od ich wysokości.
+      requestAnimationFrame(() => { const st = document.querySelector('.stopka'), dl = document.querySelector('nav.dol'); const y = (st ? st.offsetHeight : 0) + (dl ? dl.offsetHeight : 0); if (y) pasek.style.bottom = y + 'px'; });
+      return pasek; })(),
+    h('div', { style: 'height:110px' })
+  ];
+}
+
+function otworzKonsultacje(k) { ui.kid = k.id; ui.tab = 'konsultacja'; idzKrok(k.krok && k.krok !== 'notatka' ? k.krok : 'k0'); }

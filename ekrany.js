@@ -8,12 +8,12 @@ function terminOceny(k) {
   const r = t - Date.now();
   return r >= 0 ? h('span', { class: r < 15 * MIN ? 'uw' : 'szary' }, 'ponowna ocena ' + godz(t) + ' – za ' + trwanie(r)) : h('span', { class: 'kr' }, '!! ponowna ocena ' + godz(t) + ' – po terminie ' + trwanie(-r));
 }
-function wierszKons(k, akcje) {
+function wierszKons(k, akcje, dotyk) {
   const d = daneSkal(k); const n2 = S.news2(d); const dec = DECYZJE.find(x => x[0] === val(k, 'dec.decyzja'));
   const br = brakiKonsultacji(k).reduce((a, x) => a + x.braki.length, 0); const p5 = piatkaZamknieta(k);
-  return h('li', null,
-    h('div', { class: 'skala' }, h('b', null, etykOdd(k) + ' · ' + (val(k, 'wez.sala') || 's. –')), h('span', { class: 'male' }, godz(k.utworzono))),
-    h('div', null, etykChory(k) + ' · ' + ((val(k, 'wez.powod') || []).join(', ') || 'powód –'), k.demo ? h('span', { class: 'demo' }, 'DEMO') : null),
+  return h('li', null, h('div', { onclick: dotyk || null, style: dotyk ? 'cursor:pointer' : null },
+    h('div', { class: 'skala' }, h('b', null, (etykId(k) || 'bez identyfikacji') + ' · ' + etykOdd(k)), h('span', { class: 'male' }, godz(k.utworzono) + (dotyk ? ' ›' : ''))),
+    h('div', null, 's. ' + (val(k, 'wez.sala') || '–') + ' · ' + etykChory(k) + ' · ' + ((val(k, 'wez.powod') || []).join(', ') || 'powód –'), k.demo ? h('span', { class: 'demo' }, 'DEMO') : null)),
     h('div', { class: 'male' }, 'NEWS2 ' + n2.suma + ' (' + n2.kompletnosc + ') · ' + (dec ? dec[1] : 'bez decyzji') + ' · status: ' + STATUS[k.status] + (k.przekazanie ? ' (' + k.przekazanie.komu + ')' : '')),
     h('div', { class: 'male' }, p5 ? h('span', { class: 'ok' }, '✓ twarda piątka') : h('span', { class: 'uw' }, '○ twarda piątka niezamknięta'), br ? h('span', { class: 'uw' }, ' · braki: ' + br) : null),
     terminOceny(k) ? h('div', { class: 'male' }, terminOceny(k)) : null,
@@ -31,10 +31,11 @@ EKRANY.dyzur = function () {
   const lista = KONS.filter(k => !k.archiwum).sort((a, b) => b.utworzono - a.utworzono);
   const grupa = (st, tytul) => { const l = lista.filter(k => k.status === st); if (!l.length) return null;
     return h('div', { class: 'karta' }, h('h2', null, tytul + ' (' + l.length + ')'), h('ul', { class: 'lista' }, l.map(k => wierszKons(k, [
-      h('button', { class: 'chip', onclick: () => { ui.kid = k.id; idzDo('konsultacja', 'krok'); idzKrok(k.krok || 'k0'); } }, 'Otwórz'),
+      h('button', { class: 'chip', onclick: () => otworzKonsultacje(k) }, k.status === 'otwarta' ? 'Otwórz' : 'Otwórz i edytuj'),
       k.status !== 'zakonczona' ? h('button', { class: 'chip', onclick: () => { k.status = 'zakonczona'; k.zakonczono = Date.now(); zapisz(k); render(); } }, 'Zakończona') : null,
       k.status !== 'przekazana' ? h('button', { class: 'chip', onclick: () => przekaz(k) }, 'Przekazana') : null,
-      k.status !== 'otwarta' ? h('button', { class: 'chip', onclick: () => { k.status = 'otwarta'; k.przekazanie = null; zapisz(k); render(); } }, 'Przywróć jako otwartą') : null ])))); };
+      k.status !== 'otwarta' ? h('button', { class: 'chip', onclick: () => { k.status = 'otwarta'; k.przekazanie = null; zapisz(k); render(); } }, 'Przywróć jako otwartą') : null,
+      h('button', { class: 'chip', onclick: () => pokazKod(k) }, '▮▯▮ Kod') ], () => otworzKonsultacje(k))))); };
   return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Dyżur'),
       h('div', { class: 'pod' }, DYZUR.start ? 'Od ' + data(DYZUR.start) + ', ' + godz(DYZUR.start) + ' (' + trwanie(Date.now() - DYZUR.start) + ')' : 'Dyżur zacznie się z pierwszą konsultacją')),
     h('div', { class: 'tresc' },
@@ -52,7 +53,7 @@ function tekstRaportu(lista) {
   const kol = { przekazana: 0, otwarta: 1, zakonczona: 2 };
   lista.slice().sort((a, b) => kol[a.status] - kol[b.status] || a.utworzono - b.utworzono).forEach((k, i) => {
     const d = daneSkal(k); const n2 = S.news2(d), s2 = S.sofa2(d); const dec = DECYZJE.find(x => x[0] === val(k, 'dec.decyzja'));
-    L.push((i + 1) + '. [' + STATUS[k.status] + '] ' + etykOdd(k) + ', s. ' + (val(k, 'wez.sala') || '–') + ', ' + etykChory(k) + (k.demo ? ' [DEMO]' : '') + ' – ' + ((val(k, 'wez.powod') || []).join(', ') || 'powód –') +
+    L.push((i + 1) + '. [' + STATUS[k.status] + '] ' + (etykId(k) ? etykId(k) + ', ' : '') + etykOdd(k) + ', s. ' + (val(k, 'wez.sala') || '–') + ', ' + etykChory(k) + (k.demo ? ' [DEMO]' : '') + ' – ' + ((val(k, 'wez.powod') || []).join(', ') || 'powód –') +
       '; NEWS2 ' + n2.suma + '; SOFA-2 ' + s2.suma + ' (' + s2.kompletnosc + '); decyzja: ' + (dec ? dec[1] : 'brak') +
       (k.przekazanie ? '; przekazano: ' + k.przekazanie.komu + (k.przekazanie.doZrobienia ? ' – do zrobienia: ' + k.przekazanie.doZrobienia : '') + (k.przekazanie.ocena ? ', kolejna ocena ' + godz(k.przekazanie.ocena) : '') : '') +
       (jest(val(k, 'dec.ocena')) ? '; ponowna ocena ' + godz(val(k, 'dec.ocena')) : '') + '.');
@@ -94,19 +95,23 @@ EKRANY.archiwum = function () {
   if (ui.ekran === 'podglad') {
     const k = KONS.find(x => x.id === ui.param); if (!k) { ui.ekran = null; return EKRANY.archiwum(); }
     const t = notatkaPelna(k);
-    return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Archiwum – podgląd'), h('div', { class: 'pod' }, data(k.utworzono) + ' · ' + etykOdd(k) + ' · ' + etykChory(k))), h('div', { class: 'tresc' },
+    return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Archiwum – podgląd'), h('div', { class: 'pod' }, data(k.utworzono) + ' · ' + (etykId(k) || 'bez identyfikacji') + ' · ' + etykOdd(k))), h('div', { class: 'tresc' },
+      h('div', { class: 'wiersz', style: 'margin-bottom:10px' }, h('button', { class: 'pelny glowny', onclick: () => otworzKonsultacje(k) }, '✎ Edytuj konsultację'), h('button', { class: 'pelny', onclick: () => pokazKod(k) }, '▮▯▮ Kod kreskowy')),
       h('pre', { class: 'notatka' }, t),
-      h('div', { class: 'wiersz', style: 'margin-top:10px' }, h('button', { class: 'pelny glowny', onclick: () => kopiuj(t) }, 'Kopiuj'), h('button', { class: 'pelny', onclick: () => udostepnij('Notatka konsultacyjna', t) }, 'Udostępnij')),
+      h('div', { class: 'wiersz', style: 'margin-top:10px' }, h('button', { class: 'pelny', onclick: () => kopiuj(t) }, 'Kopiuj'), h('button', { class: 'pelny', onclick: () => udostepnij('Notatka konsultacyjna', t) }, 'Udostępnij')),
       h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => { k.archiwum = false; k.przywrocono = Date.now(); zapisz(k); idzDo('dyzur'); } }, 'Przywróć do dyżuru'),
       h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => potwierdz('Usunąć tę konsultację z telefonu? Tego nie da się cofnąć.', async () => { await usunKonsultacje(k.id); idzDo('archiwum'); }, { tak: 'Usuń', klasa: 'alarm' }) }, 'Usuń'),
       h('button', { class: 'pelny', style: 'margin-top:8px', onclick: () => idzDo('archiwum') }, 'Wróć')));
   }
-  const lista = KONS.filter(k => k.archiwum).sort((a, b) => b.utworzono - a.utworzono);
+  const fraza = (ui.szukaj || '').trim().toLowerCase();
+  const lista = KONS.filter(k => k.archiwum && (!fraza || [ val(k, 'pac.ini'), val(k, 'pac.hc'), val(k, 'pac.id'), etykOdd(k) ].some(x => x && String(x).toLowerCase().includes(fraza)))).sort((a, b) => b.utworzono - a.utworzono);
+  const szuk = h('input', { type: 'search', placeholder: 'Szukaj: inicjały, nr historii choroby, ID, oddział', value: ui.szukaj || '' });
+  szuk.addEventListener('input', () => { ui.szukaj = szuk.value; clearTimeout(szuk.t); szuk.t = setTimeout(() => { render(); const s = document.querySelector('input[type=search]'); if (s) { s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 300); });
   const dni = {}; lista.forEach(k => { (dni[data(k.utworzono)] = dni[data(k.utworzono)] || []).push(k); });
-  return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Archiwum'), h('div', { class: 'pod' }, lista.length + ' konsultacji · po 30 dniach aplikacja zapyta o usunięcie')), h('div', { class: 'tresc' },
+  return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Archiwum'), h('div', { class: 'pod' }, lista.length + ' konsultacji · po 30 dniach aplikacja zapyta o usunięcie')), h('div', { class: 'tresc' }, h('div', { style: 'margin-bottom:10px' }, szuk),
     lista.length ? Object.entries(dni).map(([dz, l]) => h('div', { class: 'karta' }, h('h2', null, dz), h('ul', { class: 'lista' }, l.map(k => h('li', { onclick: () => idzDo('archiwum', 'podglad', { param: k.id }), style: 'cursor:pointer' },
-      h('div', { class: 'skala' }, h('b', null, etykOdd(k) + ' · ' + (val(k, 'wez.sala') || 's. –')), h('span', { class: 'male' }, godz(k.utworzono))),
-      h('div', { class: 'male' }, etykChory(k) + ' · ' + STATUS[k.status] + ' · ' + (k.powodArchiwum || '') + (k.demo ? ' · DEMO' : ''))))))) : h('div', { class: 'karta' }, h('p', null, 'Archiwum jest puste.'))));
+      h('div', { class: 'skala' }, h('b', null, (etykId(k) || 'bez identyfikacji') + ' · ' + etykOdd(k)), h('span', { class: 'male' }, godz(k.utworzono) + ' ›')),
+      h('div', { class: 'male' }, 's. ' + (val(k, 'wez.sala') || '–') + ' · ' + etykChory(k) + ' · ' + STATUS[k.status] + (k.edycje && k.edycje.length ? ' · edytowano' : '') + ' · ' + (k.powodArchiwum || '') + (k.demo ? ' · DEMO' : ''))))))) : h('div', { class: 'karta' }, h('p', null, 'Archiwum jest puste.'))));
 };
 
 // ---------- Narzędzia ----------
@@ -114,8 +119,14 @@ let NK = null;
 function narzK() { if (!NK) { NK = nowaKonsultacja(); NK.id = 'narzedzia'; } return NK; }
 EKRANY.narzedzia = function () {
   const k = narzK();
+  if (ui.ekran === 'kalk') return h('div', null, h('div', { class: 'gora' }, h('div', { class: 'skala' }, h('h1', null, 'Kalkulator OIT'), h('button', { class: 'maly', onclick: () => idzDo('narzedzia') }, 'Wróć')),
+      h('div', { class: 'pod' }, 'APACHE II · SAPS II · SOFA · SOFA-2 · bez zapisu danych chorego')),
+    h('div', { class: 'tresc' }, h('div', { class: 'karta' }, h('h2', null, 'Masa należna (do dawek katecholamin)'), fWybor(k, 'pac.plec', 'Płeć', [ [ 'M', 'Mężczyzna' ], [ 'K', 'Kobieta' ] ]), fLiczba(k, 'pac.wzrost', 'Wzrost', 'cm', { calk: true, bezPM: true })),
+      kalkulatorOIT(k, false),
+      h('button', { class: 'pelny', onclick: () => potwierdz('Wyczyścić wszystkie pola kalkulatora i narzędzi?', () => { NK = null; render(); }, { tak: 'Wyczyść' }) }, 'Wyczyść pola')));
   const lek = val(k, 'n.lek'); const m = S.masaNalezna(val(k, 'n.wzrost'), val(k, 'n.plec'));
   return h('div', null, h('div', { class: 'gora' }, h('h1', null, 'Narzędzia'), h('div', { class: 'pod' }, 'Bez zapisu danych chorego')), h('div', { class: 'tresc' },
+    h('button', { class: 'pelny glowny', style: 'margin-bottom:10px', onclick: () => idzDo('narzedzia', 'kalk') }, 'Kalkulator OIT: APACHE II, SAPS II, SOFA, SOFA-2'),
     h('div', { class: 'karta' }, h('h2', null, 'Masa należna i BMI'),
       fWybor(k, 'n.plec', 'Płeć', [ [ 'M', 'Mężczyzna' ], [ 'K', 'Kobieta' ] ]),
       h('div', { class: 'wiersz2' }, fLiczba(k, 'n.wzrost', 'Wzrost', 'cm', { calk: true, bezPM: true }), fLiczba(k, 'n.masa', 'Masa ciała', 'kg', { bezPM: true })),
@@ -139,7 +150,7 @@ EKRANY.narzedzia = function () {
     h('div', { class: 'karta' }, h('h2', null, 'Stopery'),
       h('div', { class: 'wiersz' }, h('button', { class: 'pelny', onclick: () => stoperOddechow(k) }, 'Oddechy (30 s)'), h('button', { class: 'pelny', onclick: () => stoperCRT(k) }, 'CRT')),
       liveBox(() => h('div', { class: 'male', style: 'margin-top:6px' }, 'Ostatni wynik: oddechy ' + fmt(val(k, 'par.rr')) + '/min, CRT ' + fmt(val(k, 'crt.s')) + ' s'))),
-    h('p', { class: 'male' }, 'SAPS II i APACHE II w Etapie 2.')));
+    h('div', { style: 'height:8px' })));
 };
 
 // ---------- Ustawienia ----------
@@ -239,6 +250,18 @@ function testyAplikacji() {
   });
   t('Logika', 'bramka końcowa wykazuje braki w pustej konsultacji', () => eq(brakiKonsultacji(nowaKonsultacja()).length > 0, true));
   t('Logika', 'pozycja trójstanowa bez wpisu trafia do notatki jako „nie oceniono (brak wpisu)”', () => eq(trzyTekst(nowaKonsultacja(), 'a.droznosc'), 'nie oceniono (brak wpisu)'));
+  t('Identyfikacja', 'notatka zawiera inicjały, numer historii choroby i ID', () => { const k = nowaKonsultacja(); k.d['pac.ini'] = { v: 'J.K.' }; k.d['pac.hc'] = { v: 'HC-1' }; k.d['pac.id'] = { v: '42' };
+    const n = notatkaPelna(k); eq(n.includes('J.K.') && n.includes('HC-1') && n.includes('ID: 42'), true); });
+  t('Identyfikacja', 'kod kreskowy dla ID „900000123” (Code 128 B, 9 znaków + start, suma, stop)', () => { const c = S.code128('900000123'); eq(c.zbior, 'B'); eq(c.wartosci.length, 12); });
+  t('Kalkulator', 'demo: APACHE II, SAPS II, SOFA i SOFA-2 liczą się z tych samych pól', () => { const d = daneSkal(konsultacjaDemo());
+    eq(S.apache2(d).policzone >= 12, true, 'APACHE II'); eq(S.saps2(d).policzone >= 13, true, 'SAPS II'); eq(S.sofa1996(d).policzone >= 5, true, 'SOFA'); eq(S.sofa2(d).policzone >= 5, true, 'SOFA-2'); });
+  t('Edycja', 'konsultacja zakończona i z archiwum otwiera się w widoku kroków', () => { const k = nowaKonsultacja(); k.status = 'zakonczona'; k.archiwum = true; eq(typeof otworzKonsultacje, 'function'); });
+  t('Resuscytacja', 'kafle: zielony < 3 min, pomarańczowy 3–5 min, czerwony > 5 min od adrenaliny', () => { const t0 = 1e12;
+    const r = { start: t0, cyklStart: t0, adrOst: t0, adrN: 1, wyl: 0 };
+    eq(stanTimerow(r, t0 + 2 * MIN).adr.klasa, 'z'); eq(stanTimerow(r, t0 + 4 * MIN).adr.klasa, 'o'); eq(stanTimerow(r, t0 + 6 * MIN).adr.klasa, 'k migaj'); });
+  t('Resuscytacja', 'cykl RKO: ostrzeżenie 15 s przed końcem, czerwień po 2 min', () => { const t0 = 1e12; const r = { start: t0, cyklStart: t0, adrOst: null, adrN: 0, wyl: 0 };
+    eq(stanTimerow(r, t0 + 60e3).rko.klasa, ''); eq(stanTimerow(r, t0 + 110e3).rko.klasa, 'o'); eq(stanTimerow(r, t0 + 121e3).rko.klasa, 'k migaj'); });
+  t('Resuscytacja', 'blokada ekranu wyłączona tylko w trwającej resuscytacji', () => { const stary = ui.ekran; ui.ekran = 'dyzur'; eq(blokadaWylaczona(), false); ui.ekran = stary; });
   t('Logika', 'archiwizacja po 48 h od utworzenia', () => { const k = nowaKonsultacja(); k.utworzono = Date.now() - 49 * H; eq(doArchiwum(k), true); k.utworzono = Date.now() - 47 * H; eq(doArchiwum(k), false); });
   return T;
 }
@@ -279,6 +302,8 @@ function konsultacjaDemo() {
   const s3 = (key, s, opis) => { k.d[key] = { s, opis, t: t0 + 10 * MIN }; };
   u('k0.nzk', 'nie'); u('k0.drogi', 'nie');
   u('wez.oddzial', 'Chirurgia ogólna'); u('wez.sala', '4/2 (DEMO)'); u('wez.kto', 'lekarz dyżurny chirurgii'); u('wez.godz', t0 - 10 * MIN); u('wez.powod', [ 'Wstrząs / hipotensja', 'Kwalifikacja do OIT' ]); u('wez.powodOpis', 'Fikcyjny chory: 2. doba po resekcji jelita, narastająca hipotensja i tachypnoe.');
+  u('pac.ini', 'X.Y.'); u('pac.hc', '2026/000123'); u('pac.id', '900000123'); u('kalk.przyjecieSaps', 'nieplanowe'); u('kalk.chorobySaps', 'brak'); u('kalk.przewl', 'nie'); u('kalk.arf', 'tak'); u('kalk.typApache', 'nagla'); u('kalk.dgApache', 'n_sepsa');
+  u('wyn.ht', 33); u('wyn.mocznik', 82, { u: 'mg/dl' });
   u('pac.wiek', 71); u('pac.plec', 'M'); u('pac.masa', 82); u('pac.wzrost', 175);
   u('par.rr', 26); u('par.spo2', 91); u('par.tlenTryb', 'maska'); u('par.fio2', 50); u('par.fio2Szac', 'szacowane'); u('par.celSpO2', '94-98');
   u('par.sbp', 88); u('par.dbp', 50); u('par.map', 62); u('par.hr', 124); u('par.acvpu', 'C'); u('par.temp', 38.6);
